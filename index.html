@@ -3,13 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Sudoku &amp; Word Search</title>
+<title>Sudoku, Word Search &amp; Memory</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6366f1">
+<meta name="description" content="Sudoku, Word Search and Memory matching game with themes and dark mode.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Puzzle">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
-  /* ============ STRUCTURAL (never changes per theme) ============ */
+  /* ============ STRUCTURAL ============ */
   :root{
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
-    /* per-word found highlight colors (theme-independent) */
     --f0: rgba(59,130,246,.38);
     --f1: rgba(16,185,129,.38);
     --f2: rgba(245,158,11,.42);
@@ -35,8 +43,7 @@
     --focus:#6366f1;
     --shadow:0 14px 34px rgba(79,70,229,.16),0 2px 6px rgba(15,23,42,.06);
   }
-
-  /* ============ OCEAN (light) ============ */
+  /* OCEAN */
   body[data-theme="ocean"]{
     --bg-1:#ecfeff;--bg-2:#d5f2f7;--bg-3:#bde8f5;
     --surface:#fff;--surface-2:#e0f7ff;
@@ -53,8 +60,7 @@
     --focus:#0891b2;
     --shadow:0 14px 34px rgba(2,132,199,.16),0 2px 6px rgba(15,23,42,.06);
   }
-
-  /* ============ SUNSET (light) ============ */
+  /* SUNSET */
   body[data-theme="sunset"]{
     --bg-1:#fff7ed;--bg-2:#ffe9d6;--bg-3:#fdd7a8;
     --surface:#fff;--surface-2:#fff4ec;
@@ -71,8 +77,7 @@
     --focus:#ea580c;
     --shadow:0 14px 34px rgba(234,88,12,.16),0 2px 6px rgba(15,23,42,.06);
   }
-
-  /* ============ FOREST (light) ============ */
+  /* FOREST */
   body[data-theme="forest"]{
     --bg-1:#f0fdf4;--bg-2:#dcfce7;--bg-3:#b8f0cc;
     --surface:#fff;--surface-2:#ecfdf5;
@@ -89,8 +94,7 @@
     --focus:#059669;
     --shadow:0 14px 34px rgba(5,150,105,.16),0 2px 6px rgba(15,23,42,.06);
   }
-
-  /* ============ ROSE (light) ============ */
+  /* ROSE */
   body[data-theme="rose"]{
     --bg-1:#fff1f2;--bg-2:#ffe4e6;--bg-3:#fecdd3;
     --surface:#fff;--surface-2:#fff5f6;
@@ -107,8 +111,7 @@
     --focus:#e11d48;
     --shadow:0 14px 34px rgba(225,29,72,.16),0 2px 6px rgba(15,23,42,.06);
   }
-
-  /* ============ GRAPE (light) ============ */
+  /* GRAPE */
   body[data-theme="grape"]{
     --bg-1:#faf5ff;--bg-2:#f3e8ff;--bg-3:#e9d5ff;
     --surface:#fff;--surface-2:#f7f2ff;
@@ -126,7 +129,7 @@
     --shadow:0 14px 34px rgba(124,58,237,.16),0 2px 6px rgba(15,23,42,.06);
   }
 
-  /* ============ INDIGO (dark) ============ */
+  /* ============ DARK VARIANTS ============ */
   body.dark[data-theme="indigo"]{
     --bg-1:#120e26;--bg-2:#0d1322;--bg-3:#0a1220;
     --surface:#1a1733;--surface-2:#211d40;
@@ -143,8 +146,6 @@
     --focus:#a5b4fc;
     --shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(129,140,248,.08);
   }
-
-  /* ============ OCEAN (dark) ============ */
   body.dark[data-theme="ocean"]{
     --bg-1:#041b2b;--bg-2:#061f2e;--bg-3:#082433;
     --surface:#0c2c3d;--surface-2:#103346;
@@ -161,8 +162,6 @@
     --focus:#38bdf8;
     --shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(56,189,248,.10);
   }
-
-  /* ============ SUNSET (dark) ============ */
   body.dark[data-theme="sunset"]{
     --bg-1:#2b0f0a;--bg-2:#200a08;--bg-3:#1a0806;
     --surface:#351610;--surface-2:#401b14;
@@ -179,8 +178,6 @@
     --focus:#fb923c;
     --shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(251,146,60,.10);
   }
-
-  /* ============ FOREST (dark) ============ */
   body.dark[data-theme="forest"]{
     --bg-1:#041f14;--bg-2:#052417;--bg-3:#06281a;
     --surface:#0b2f1f;--surface-2:#0f3a27;
@@ -197,8 +194,6 @@
     --focus:#34d399;
     --shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(52,211,153,.10);
   }
-
-  /* ============ ROSE (dark) ============ */
   body.dark[data-theme="rose"]{
     --bg-1:#2b0715;--bg-2:#240610;--bg-3:#1f050c;
     --surface:#3a0d1e;--surface-2:#471026;
@@ -215,8 +210,6 @@
     --focus:#fb7185;
     --shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(251,113,133,.10);
   }
-
-  /* ============ GRAPE (dark) ============ */
   body.dark[data-theme="grape"]{
     --bg-1:#1a0b33;--bg-2:#150825;--bg-3:#11071e;
     --surface:#251542;--surface-2:#2e1b50;
@@ -234,7 +227,7 @@
     --shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(167,139,250,.10);
   }
 
-  /* ============ BASE LAYOUT ============ */
+  /* ============ BASE ============ */
   *{box-sizing:border-box;}
   html,body{overscroll-behavior:none;}
   body{
@@ -252,7 +245,7 @@
   .app{width:min(100%,560px); display:flex; flex-direction:column; gap:12px;}
   [hidden]{display:none !important;}
 
-  /* ============ GENERIC CONTROLS ============ */
+  /* ============ CONTROLS ============ */
   select,button{
     font:inherit; cursor:pointer; border:1px solid var(--btn-border);
     background:var(--btn-bg); color:var(--ink); border-radius:12px;
@@ -300,14 +293,15 @@
   /* ============ TOP BAR ============ */
   .topbar{display:flex; gap:8px; align-items:center;}
   .mode-switch{
-    flex:1; display:grid; grid-template-columns:1fr 1fr; gap:4px;
+    flex:1; display:grid; grid-template-columns:1fr 1.25fr 1fr; gap:4px;
     background:var(--surface-2); padding:4px; border-radius:14px;
     border:1px solid var(--btn-border); min-width:0;
   }
   .mode-switch button{
-    border:none; border-radius:10px; padding:8px 10px;
-    font-weight:800; font-size:14px; background:transparent;
-    color:var(--muted); min-height:40px; cursor:pointer; min-width:0;
+    border:none; border-radius:10px; padding:8px 4px;
+    font-weight:800; font-size:clamp(10px,2.5vw,13px);
+    background:transparent; color:var(--muted);
+    min-height:40px; cursor:pointer; min-width:0;
     box-shadow:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .mode-switch button:hover{background:transparent; border:none;}
@@ -334,8 +328,7 @@
   }
   .theme-swatch:hover{
     background:linear-gradient(135deg, var(--primary), var(--primary-2));
-    border-color:var(--primary);
-    transform:scale(1.05);
+    border-color:var(--primary); transform:scale(1.05);
   }
   .theme-swatch:active{transform:scale(.95);}
   .theme-menu{
@@ -358,9 +351,7 @@
     transition:transform .12s, border-color .12s;
   }
   .theme-dot:hover{
-    background:var(--dot);
-    transform:scale(1.1);
-    border-color:var(--ink);
+    background:var(--dot); transform:scale(1.1); border-color:var(--ink);
   }
   .theme-dot.active{
     border-color:var(--ink);
@@ -384,15 +375,16 @@
 
   /* ============ STATUS BAR ============ */
   .bar{display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:26px;}
-  #timer,#wsTimer{
+  #timer,#wsTimer,#memTimer{
     font-variant-numeric:tabular-nums;
     background:var(--btn-bg); border:1px solid var(--btn-border);
     padding:4px 11px; border-radius:999px;
     font-weight:800; font-size:13px; letter-spacing:.5px; color:var(--ink-2);
   }
-  #status,#wsStatus{color:var(--ok); font-weight:800; font-size:14px;}
+  #status,#wsStatus,#memStatus{color:var(--ok); font-weight:800; font-size:14px;}
+  #memStats{font-weight:700; color:var(--muted); font-size:13px;}
 
-  /* ============ SUDOKU BOARD ============ */
+  /* ============ SUDOKU ============ */
   #board{
     display:grid;
     grid-template-columns:repeat(9,1fr);
@@ -433,7 +425,6 @@
   }
   .cell.selected.conflict{color:var(--bad);}
   .cell:focus-visible{outline:3px solid var(--focus); outline-offset:-3px; z-index:1;}
-
   .notes{
     position:absolute; inset:3px;
     display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
@@ -441,8 +432,6 @@
     font-weight:700; color:var(--muted); line-height:1;
   }
   .notes span{display:flex; align-items:center; justify-content:center;}
-
-  /* ============ SUDOKU PAD ============ */
   .pad{display:grid; grid-template-columns:repeat(9,1fr); gap:6px;}
   .pad-btn{
     position:relative;
@@ -456,7 +445,6 @@
     color:var(--accent); line-height:1; pointer-events:none;
   }
   .pad-btn.done{opacity:.35; pointer-events:none;}
-
   .actions{display:grid; grid-template-columns:repeat(5,1fr); gap:6px;}
   .actions button{
     font-weight:700; padding:10px 2px; min-height:48px;
@@ -498,7 +486,6 @@
     background:var(--sel);
     box-shadow:inset 0 0 0 2px var(--sel-ring);
   }
-
   .ws-words{display:flex; flex-wrap:wrap; gap:7px; justify-content:center;}
   .ws-chip{
     padding:7px 13px; border-radius:999px;
@@ -513,13 +500,90 @@
   .ws-chip.chip-4{background:color-mix(in srgb, #ec4899 16%, transparent); border-color:color-mix(in srgb, #ec4899 55%, transparent);}
   .ws-chip.chip-5{background:color-mix(in srgb, #06b6d4 18%, transparent); border-color:color-mix(in srgb, #06b6d4 55%, transparent);}
   .ws-chip.done{text-decoration:line-through; text-decoration-thickness:2px;}
-
   .ws-actions{display:grid; grid-template-columns:1fr; gap:8px;}
   .ws-actions button{font-weight:700; padding:12px 0; min-height:44px;}
 
+  /* ============ MEMORY ============ */
+  #memBoard{
+    display:grid;
+    width:min(100%,62vh);
+    aspect-ratio:1/1;
+    margin:0 auto;
+    border:3px solid var(--thick);
+    border-radius:14px; overflow:hidden;
+    background:var(--surface-2);
+    gap:6px; padding:6px;
+    box-shadow:var(--shadow);
+    user-select:none;
+    touch-action:manipulation;
+    transition:border-color .2s, background .2s;
+  }
+  .mem-card{
+    position:relative; min-height:0; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    perspective:700px;
+  }
+  .mem-card:focus-visible{
+    outline:3px solid var(--focus); outline-offset:2px; z-index:2;
+  }
+  .mem-card-inner{
+    position:relative; width:100%; height:100%;
+    transform-style:preserve-3d;
+    transition:transform .35s cubic-bezier(.2,.7,.3,1.15);
+  }
+  .mem-card.flipped .mem-card-inner,
+  .mem-card.matched .mem-card-inner{
+    transform:rotateY(180deg);
+  }
+  #memBoard.peek .mem-card-inner{
+    transform:rotateY(180deg);
+  }
+  .mem-face{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:10px;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    font-weight:800; line-height:1;
+  }
+  .mem-front{
+    background:linear-gradient(135deg, var(--primary), var(--primary-2));
+    color:var(--primary-ink);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);
+  }
+  .mem-front::after{
+    content:"?";
+    font-size:clamp(18px,4.5vw,30px);
+    opacity:.95;
+  }
+  .mem-back{
+    transform:rotateY(180deg);
+    background:var(--board-bg);
+    border:2px solid var(--line);
+    color:var(--entry);
+    font-size:clamp(22px,6.5vw,42px);   /* big picture glyphs */
+    line-height:1;
+    padding:4px;
+    overflow:hidden;
+  }
+  .mem-back span{
+    display:block;
+    line-height:1;
+    /* keep emoji crisp and centered */
+    font-variant-emoji: emoji;
+  }
+  .mem-card.matched .mem-back{
+    background:color-mix(in srgb, var(--ok) 22%, var(--board-bg));
+    border-color:var(--ok);
+  }
+  .mem-card.matched{cursor:default;}
+  .mem-stats{display:flex; justify-content:center;}
+  .mem-actions{display:grid; grid-template-columns:1fr; gap:8px;}
+  .mem-actions button{font-weight:700; padding:12px 0; min-height:44px;}
+
   /* ============ LANDSCAPE ============ */
   @media (orientation:landscape) and (max-height:500px){
-    #board,#wsBoard{width:min(100%,88vh);}
+    #board,#wsBoard,#memBoard{width:min(100%,88vh);}
   }
 </style>
 </head>
@@ -530,6 +594,7 @@
     <div class="mode-switch" role="tablist" aria-label="Game mode">
       <button id="modeSudoku" role="tab" aria-selected="true" class="active">Sudoku</button>
       <button id="modeWordSearch" role="tab" aria-selected="false">Word Search</button>
+      <button id="modeMemory" role="tab" aria-selected="false">Memory</button>
     </div>
 
     <div class="theme-picker" id="themePicker">
@@ -560,15 +625,12 @@
         <button id="newBtn" class="primary-btn">New Game</button>
       </div>
     </header>
-
     <div class="bar">
       <span id="timer" aria-label="Elapsed time">00:00</span>
       <span id="status" aria-live="polite"></span>
     </div>
-
     <div id="board" role="grid" aria-label="Sudoku puzzle"></div>
     <div class="pad" id="pad"></div>
-
     <div class="actions">
       <button id="undoBtn" title="Undo" disabled>Undo</button>
       <button id="redoBtn" title="Redo" disabled>Redo</button>
@@ -593,17 +655,40 @@
         <button id="wsNewBtn" class="primary-btn">New</button>
       </div>
     </header>
-
     <div class="bar">
       <span id="wsTimer" aria-label="Elapsed time">00:00</span>
       <span id="wsStatus" aria-live="polite"></span>
     </div>
-
     <div id="wsBoard" role="grid" aria-label="Word search grid"></div>
     <div id="wsWords" class="ws-words" aria-label="Words to find"></div>
-
     <div class="ws-actions">
       <button id="wsHintBtn" class="accent-btn">Hint</button>
+    </div>
+  </div>
+
+  <!-- ============ MEMORY VIEW ============ -->
+  <div id="memoryView" hidden>
+    <header>
+      <h1>Memory</h1>
+      <div class="controls">
+        <select id="memDifficulty" aria-label="Difficulty">
+          <option value="easy">Easy 4×4</option>
+          <option value="medium" selected>Medium 5×4</option>
+          <option value="hard">Hard 6×4</option>
+        </select>
+        <button id="memNewBtn" class="primary-btn">New</button>
+      </div>
+    </header>
+    <div class="bar">
+      <span id="memTimer" aria-label="Elapsed time">00:00</span>
+      <span id="memStatus" aria-live="polite"></span>
+    </div>
+    <div id="memBoard" role="grid" aria-label="Memory matching board"></div>
+    <div class="bar mem-stats">
+      <span id="memStats">Moves: 0 · Pairs: 0/0</span>
+    </div>
+    <div class="mem-actions">
+      <button id="memPeekBtn" class="accent-btn">Peek</button>
     </div>
   </div>
 
@@ -628,7 +713,7 @@ function fmtTime(ms){
 }
 
 /* ============================================================
-   DARK MODE + THEME NAME
+   DARK MODE + THEME
    ============================================================ */
 const themeBtn=document.getElementById('themeBtn');
 function applyDark(dark){
@@ -643,8 +728,8 @@ themeBtn.addEventListener('click',function(){
 
 const THEME_NAMES=['indigo','ocean','sunset','forest','rose','grape'];
 const THEME_LABELS={
-  indigo:'Indigo', ocean:'Ocean', sunset:'Sunset',
-  forest:'Forest', rose:'Rose', grape:'Grape'
+  indigo:'Indigo',ocean:'Ocean',sunset:'Sunset',
+  forest:'Forest',rose:'Rose',grape:'Grape'
 };
 const themeSwatch=document.getElementById('themeSwatch');
 const themeMenu=document.getElementById('themeMenu');
@@ -660,7 +745,6 @@ function setThemeName(theme){
     dots[i].classList.toggle('active',dots[i].dataset.setTheme===theme);
   }
 }
-
 themeSwatch.addEventListener('click',function(e){
   e.stopPropagation();
   const open=!themeMenu.hidden;
@@ -687,9 +771,7 @@ document.addEventListener('keydown',function(e){
     themeSwatch.focus();
   }
 });
-
 (function initPrefs(){
-  /* Dark mode */
   let savedDark=null;
   try{savedDark=localStorage.getItem('sudoku-dark');}catch(e){}
   if(savedDark==='1'){applyDark(true);}
@@ -698,14 +780,13 @@ document.addEventListener('keydown',function(e){
     const prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
     applyDark(prefersDark);
   }
-  /* Theme name */
   let savedTheme='indigo';
   try{savedTheme=localStorage.getItem('sudoku-theme-name')||'indigo';}catch(e){}
   setThemeName(savedTheme);
 })();
 
 /* ============================================================
-   SUDOKU STATE
+   SUDOKU
    ============================================================ */
 let puzzle=[],solution=[],values=[],notes=[],given=[];
 let selected=-1,notesMode=false,solved=false;
@@ -722,12 +803,11 @@ const redoBtn=document.getElementById('redoBtn');
 
 const sudokuView=document.getElementById('sudokuView');
 const wordSearchView=document.getElementById('wordSearchView');
+const memoryView=document.getElementById('memoryView');
 const modeSudoku=document.getElementById('modeSudoku');
 const modeWordSearch=document.getElementById('modeWordSearch');
+const modeMemory=document.getElementById('modeMemory');
 
-/* ============================================================
-   SUDOKU ENGINE
-   ============================================================ */
 function isSafe(g,idx,n){
   const r=Math.floor(idx/9),c=idx%9;
   for(let k=0;k<9;k++){
@@ -798,10 +878,6 @@ function generatePuzzle(targetClues){
   }
   return {puzzle:puz,solution:sol};
 }
-
-/* ============================================================
-   SUDOKU HELPERS
-   ============================================================ */
 function peersOf(i){
   const r=Math.floor(i/9),c=i%9,set=new Set();
   for(let k=0;k<9;k++){set.add(r*9+k);set.add(k*9+c);}
@@ -846,10 +922,6 @@ function cellAria(i,conflicts){
   }
   return label;
 }
-
-/* ============================================================
-   SUDOKU UNDO / REDO
-   ============================================================ */
 function snapshot(){
   return {
     values:values.slice(),
@@ -883,9 +955,6 @@ function updateUndoRedo(){
 undoBtn.addEventListener('click',undo);
 redoBtn.addEventListener('click',redo);
 
-/* ============================================================
-   SUDOKU RENDER
-   ============================================================ */
 function buildBoard(){
   boardEl.innerHTML='';
   for(let i=0;i<81;i++){
@@ -949,10 +1018,6 @@ function render(){
   updatePad();
   updateUndoRedo();
 }
-
-/* ============================================================
-   SUDOKU PAD
-   ============================================================ */
 function initPad(){
   for(let n=1;n<=9;n++){
     const b=document.createElement('button');
@@ -977,10 +1042,6 @@ function updatePad(){
     btn.setAttribute('aria-label','Digit '+n+', '+left+' remaining');
   }
 }
-
-/* ============================================================
-   SUDOKU LOGIC
-   ============================================================ */
 function setValue(i,v){
   if(solved||i<0||given[i])return;
   if(v&&notesMode){
@@ -1027,10 +1088,6 @@ function hint(){
   render();
   checkWin();
 }
-
-/* ============================================================
-   SUDOKU TIMER
-   ============================================================ */
 function startTimer(){
   stopTimer();
   elapsed=0;
@@ -1054,10 +1111,6 @@ function stopTimer(){
   if(timerId)clearInterval(timerId);
   timerId=null;
 }
-
-/* ============================================================
-   SUDOKU NEW GAME
-   ============================================================ */
 function newGame(){
   solved=false;
   history=[];
@@ -1079,10 +1132,6 @@ function newGame(){
     startTimer();
   },30);
 }
-
-/* ============================================================
-   SUDOKU KEYBOARD
-   ============================================================ */
 function moveSelection(key){
   if(solved)return;
   const wasInBoard=boardEl.contains(document.activeElement);
@@ -1199,7 +1248,6 @@ function wsGenerate(){
   }
   return {grid:grid,placed:placed};
 }
-
 function wsBuildBoard(){
   wsBoardEl.style.gridTemplateColumns='repeat('+WS_SIZE+', 1fr)';
   wsBoardEl.style.gridTemplateRows='repeat('+WS_SIZE+', 1fr)';
@@ -1249,7 +1297,6 @@ function wsUpdateWordList(){
     wsWordsEl.appendChild(chip);
   }
 }
-
 function wsPathBetween(start,end){
   const sr=Math.floor(start/WS_SIZE),sc=start%WS_SIZE;
   const er=Math.floor(end/WS_SIZE),ec=end%WS_SIZE;
@@ -1288,7 +1335,6 @@ function wsCheckWin(){
   wsStopTimer();
   wsStatusEl.textContent='Solved in '+fmtTime(wsElapsed)+'!';
 }
-
 function wsStartTimer(){
   wsStopTimer();
   wsElapsed=0;
@@ -1312,7 +1358,6 @@ function wsStopTimer(){
   if(wsTimerId)clearInterval(wsTimerId);
   wsTimerId=null;
 }
-
 function wsNewGame(){
   wsSolved=false;
   wsStatusEl.textContent='';
@@ -1326,7 +1371,6 @@ function wsNewGame(){
   wsBuildBoard();
   wsStartTimer();
 }
-
 function wsHint(){
   if(wsSolved)return;
   for(let i=0;i<wsFound.length;i++){
@@ -1339,8 +1383,6 @@ function wsHint(){
     }
   }
 }
-
-/* pointer-based drag selection */
 wsBoardEl.addEventListener('pointerdown',function(e){
   if(wsSolved)return;
   const target=e.target;
@@ -1387,34 +1429,285 @@ wsBoardEl.addEventListener('pointercancel',function(){
 });
 
 /* ============================================================
+   MEMORY MATCH — PICTURE CARDS (emoji)
+   ============================================================ */
+const MEM_POOL=[
+  {sym:'🐶',name:'dog'},
+  {sym:'🐱',name:'cat'},
+  {sym:'🦊',name:'fox'},
+  {sym:'🐸',name:'frog'},
+  {sym:'🐼',name:'panda'},
+  {sym:'🦁',name:'lion'},
+  {sym:'🐯',name:'tiger'},
+  {sym:'🐵',name:'monkey'},
+  {sym:'🐰',name:'rabbit'},
+  {sym:'🐨',name:'koala'},
+  {sym:'🐷',name:'pig'},
+  {sym:'🐮',name:'cow'},
+  {sym:'🐔',name:'chicken'},
+  {sym:'🍎',name:'apple'},
+  {sym:'🍌',name:'banana'},
+  {sym:'🍇',name:'grapes'},
+  {sym:'🍓',name:'strawberry'},
+  {sym:'🍒',name:'cherries'},
+  {sym:'🍉',name:'watermelon'},
+  {sym:'🍑',name:'peach'},
+  {sym:'🥝',name:'kiwi'},
+  {sym:'🍍',name:'pineapple'},
+  {sym:'🚀',name:'rocket'},
+  {sym:'⭐',name:'star'},
+  {sym:'🌙',name:'moon'},
+  {sym:'🎈',name:'balloon'},
+  {sym:'🎁',name:'gift'},
+  {sym:'💎',name:'gem'},
+  {sym:'🔥',name:'fire'},
+  {sym:'🎵',name:'music'}
+];
+
+const memBoardEl=document.getElementById('memBoard');
+const memStatsEl=document.getElementById('memStats');
+const memStatusEl=document.getElementById('memStatus');
+const memTimerEl=document.getElementById('memTimer');
+const memDiffEl=document.getElementById('memDifficulty');
+
+let memCards=[],memCardEls=[];
+let memCols=5,memRows=4;
+let memFirst=null,memLocked=false,memSolved=false;
+let memMoves=0,memPairsFound=0,memPairsTotal=0;
+let memStarted=false;
+let memTimerStart=0,memElapsed=0,memTimerId=null;
+
+function memStartTimer(){
+  memStopTimer();
+  memStarted=true;
+  memElapsed=0;
+  memTimerStart=Date.now();
+  memTimerEl.textContent='00:00';
+  memTimerId=setInterval(function(){
+    memElapsed=Date.now()-memTimerStart;
+    memTimerEl.textContent=fmtTime(memElapsed);
+  },250);
+}
+function memResumeTimer(){
+  memStopTimer();
+  memTimerStart=Date.now()-memElapsed;
+  memTimerEl.textContent=fmtTime(memElapsed);
+  memTimerId=setInterval(function(){
+    memElapsed=Date.now()-memTimerStart;
+    memTimerEl.textContent=fmtTime(memElapsed);
+  },250);
+}
+function memStopTimer(){
+  if(memTimerId)clearInterval(memTimerId);
+  memTimerId=null;
+}
+
+function memGenerate(){
+  const diffs={
+    easy:{cols:4,rows:4},
+    medium:{cols:5,rows:4},
+    hard:{cols:6,rows:4}
+  };
+  const d=diffs[memDiffEl.value]||diffs.medium;
+  memCols=d.cols;
+  memRows=d.rows;
+  const total=memCols*memRows;
+  const pairs=total/2;
+
+  /* pick unique pictures for this round */
+  const pool=shuffle(MEM_POOL.slice()).slice(0,pairs);
+
+  const deck=[];
+  for(let i=0;i<pairs;i++){
+    const item=pool[i];
+    deck.push({sym:item.sym,name:item.name,matched:false,flipped:false});
+    deck.push({sym:item.sym,name:item.name,matched:false,flipped:false});
+  }
+  shuffle(deck);
+  memCards=deck;
+  memPairsTotal=pairs;
+}
+
+function buildMemoryBoard(){
+  memBoardEl.style.gridTemplateColumns='repeat('+memCols+', 1fr)';
+  memBoardEl.style.gridTemplateRows='repeat('+memRows+', 1fr)';
+  memBoardEl.innerHTML='';
+  memCardEls=[];
+  for(let i=0;i<memCards.length;i++){
+    const card=memCards[i];
+    const el=document.createElement('div');
+    el.className='mem-card';
+    el.setAttribute('role','button');
+    el.setAttribute('tabindex','0');
+    el.setAttribute('aria-label','Card '+(i+1)+', face down');
+
+    const inner=document.createElement('div');
+    inner.className='mem-card-inner';
+
+    const front=document.createElement('div');
+    front.className='mem-face mem-front';
+
+    const back=document.createElement('div');
+    back.className='mem-face mem-back';
+    const span=document.createElement('span');
+    span.textContent=card.sym;
+    back.appendChild(span);
+
+    inner.appendChild(front);
+    inner.appendChild(back);
+    el.appendChild(inner);
+
+    (function(index){
+      el.addEventListener('click',function(){memCardClick(index);});
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){
+          e.preventDefault();
+          memCardClick(index);
+        }
+      });
+    })(i);
+
+    memBoardEl.appendChild(el);
+    memCardEls.push(el);
+  }
+  updateMemoryCards();
+  updateMemoryStats();
+}
+
+function updateMemoryCards(){
+  for(let i=0;i<memCards.length;i++){
+    const c=memCards[i];
+    const el=memCardEls[i];
+    if(!el)continue;
+    el.classList.toggle('flipped',c.flipped);
+    el.classList.toggle('matched',c.matched);
+    let label='Card '+(i+1)+', ';
+    if(c.matched)label+='matched '+c.name;
+    else if(c.flipped)label+='showing '+c.name;
+    else label+='face down';
+    el.setAttribute('aria-label',label);
+  }
+}
+function updateMemoryStats(){
+  memStatsEl.textContent='Moves: '+memMoves+' · Pairs: '+memPairsFound+'/'+memPairsTotal;
+}
+function memCardClick(idx){
+  if(memSolved||memLocked)return;
+  const card=memCards[idx];
+  if(!card||card.matched||card.flipped)return;
+
+  if(!memStarted)memStartTimer();
+
+  card.flipped=true;
+  updateMemoryCards();
+
+  if(memFirst===null){
+    memFirst=idx;
+    return;
+  }
+  if(memFirst===idx)return;
+
+  memMoves++;
+  const firstIdx=memFirst;
+  memFirst=null;
+  const first=memCards[firstIdx];
+
+  updateMemoryStats();
+
+  if(first.sym===card.sym){
+    first.matched=true;
+    card.matched=true;
+    first.flipped=false;
+    card.flipped=false;
+    memPairsFound++;
+    updateMemoryStats();
+    updateMemoryCards();
+    checkMemWin();
+  }else{
+    memLocked=true;
+    updateMemoryCards();
+    setTimeout(function(){
+      first.flipped=false;
+      card.flipped=false;
+      memLocked=false;
+      updateMemoryCards();
+    },800);
+  }
+}
+function checkMemWin(){
+  if(memPairsFound===memPairsTotal){
+    memSolved=true;
+    memStopTimer();
+    memStatusEl.textContent='Solved in '+fmtTime(memElapsed)+'!';
+  }
+}
+function memNewGame(){
+  memStopTimer();
+  memStarted=false;
+  memElapsed=0;
+  memTimerEl.textContent='00:00';
+  memSolved=false;
+  memFirst=null;
+  memLocked=false;
+  memMoves=0;
+  memPairsFound=0;
+  memStatusEl.textContent='';
+  memBoardEl.classList.remove('peek');
+  memGenerate();
+  buildMemoryBoard();
+}
+function memPeek(){
+  if(memSolved||memLocked)return;
+  memLocked=true;
+  memBoardEl.classList.add('peek');
+  setTimeout(function(){
+    memBoardEl.classList.remove('peek');
+    memLocked=false;
+  },1200);
+}
+
+/* ============================================================
    MODE SWITCH
    ============================================================ */
+function setActiveTab(active){
+  [modeSudoku,modeWordSearch,modeMemory].forEach(function(btn){
+    btn.classList.toggle('active',btn===active);
+    btn.setAttribute('aria-selected',btn===active?'true':'false');
+  });
+}
 function showSudoku(){
   sudokuView.hidden=false;
   wordSearchView.hidden=true;
-  modeSudoku.classList.add('active');
-  modeWordSearch.classList.remove('active');
-  modeSudoku.setAttribute('aria-selected','true');
-  modeWordSearch.setAttribute('aria-selected','false');
+  memoryView.hidden=true;
+  setActiveTab(modeSudoku);
   wsStopTimer();
-  if(!solved)resumeTimer();
+  memStopTimer();
+  if(!solved)resumeTimer(); else stopTimer();
 }
 function showWordSearch(){
   sudokuView.hidden=true;
   wordSearchView.hidden=false;
-  modeWordSearch.classList.add('active');
-  modeSudoku.classList.remove('active');
-  modeWordSearch.setAttribute('aria-selected','true');
-  modeSudoku.setAttribute('aria-selected','false');
+  memoryView.hidden=true;
+  setActiveTab(modeWordSearch);
   stopTimer();
-  if(!wsGrid.length){
-    wsNewGame();
-  }else if(!wsSolved){
-    wsResumeTimer();
-  }
+  memStopTimer();
+  if(!wsGrid.length){wsNewGame();}
+  else if(!wsSolved){wsResumeTimer();}
+  else{wsStopTimer();}
+}
+function showMemory(){
+  sudokuView.hidden=true;
+  wordSearchView.hidden=true;
+  memoryView.hidden=false;
+  setActiveTab(modeMemory);
+  stopTimer();
+  wsStopTimer();
+  if(memStarted&&!memSolved)memResumeTimer();
+  else memStopTimer();
 }
 modeSudoku.addEventListener('click',showSudoku);
 modeWordSearch.addEventListener('click',showWordSearch);
+modeMemory.addEventListener('click',showMemory);
 
 /* ============================================================
    WIRE UP + INIT
@@ -1430,9 +1723,24 @@ document.getElementById('wsNewBtn').addEventListener('click',wsNewGame);
 document.getElementById('wsHintBtn').addEventListener('click',wsHint);
 wsCatEl.addEventListener('change',wsNewGame);
 
+document.getElementById('memNewBtn').addEventListener('click',memNewGame);
+document.getElementById('memPeekBtn').addEventListener('click',memPeek);
+memDiffEl.addEventListener('change',memNewGame);
+
 buildBoard();
 initPad();
 newGame();
+memNewGame();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (err) {
+      console.warn('SW failed:', err);
+    });
+  });
+}
 </script>
 </body>
 </html>
