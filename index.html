@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Sudoku, Word Search, Memory &amp; Math</title>
+<title>Puzzle Arcade</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#6366f1">
-<meta name="description" content="Puzzle app with Sudoku, Word Search, Memory match and Mental Math.">
+<meta name="description" content="Sudoku, Word Search, Memory, Mental Math and Simon puzzle games.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -281,16 +281,16 @@
   .mode-switch{
     flex:1 1 0;
     display:grid;
-    grid-template-columns:1fr 1fr 1fr 1fr;
-    gap:4px;
+    grid-template-columns:repeat(5,1fr);
+    gap:3px;
     background:var(--surface-2);
-    padding:4px; border-radius:14px;
+    padding:3px; border-radius:14px;
     border:1px solid var(--btn-border);
     min-width:0;
   }
   .mode-switch button{
-    border:none; border-radius:10px; padding:8px 2px;
-    font-weight:800; font-size:clamp(9px,2.2vw,13px);
+    border:none; border-radius:10px; padding:8px 1px;
+    font-weight:800; font-size:clamp(8px,2vw,12px);
     background:transparent; color:var(--muted);
     min-height:40px; cursor:pointer; min-width:0;
     box-shadow:none;
@@ -307,7 +307,7 @@
     background:linear-gradient(135deg, var(--primary), var(--primary-2));
     filter:brightness(1.05);
   }
-  #themeBtn{flex-shrink:0; padding:10px 10px; font-weight:800; font-size:clamp(11px,2.4vw,13px);}
+  #themeBtn{flex-shrink:0; padding:10px 8px; font-weight:800; font-size:clamp(10px,2.2vw,12px);}
 
   .theme-picker{position:relative; flex-shrink:0;}
   .theme-swatch{
@@ -533,15 +533,10 @@
     overflow:visible;
   }
   .mem-back span{
-    display:block;
-    line-height:1;
-    font-weight:normal;
+    display:block; line-height:1; font-weight:normal;
     font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
   }
-  .mem-card.matched .mem-back{
-    background:rgba(22,163,74,.22);
-    border-color:var(--ok);
-  }
+  .mem-card.matched .mem-back{background:rgba(22,163,74,.22); border-color:var(--ok);}
   .mem-card.matched{cursor:default;}
   .mem-stats{display:flex; justify-content:center;}
   .mem-actions{display:grid; grid-template-columns:1fr; gap:8px;}
@@ -559,224 +554,103 @@
     border-radius:14px;
     box-shadow:var(--shadow);
     font-size:clamp(30px,10vw,58px);
-    font-weight:800;
-    color:var(--entry);
+    font-weight:800; color:var(--entry);
     letter-spacing:1px;
     font-variant-numeric:tabular-nums;
-    text-align:center;
-    line-height:1.1;
+    text-align:center; line-height:1.1;
   }
   .math-answers{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:10px;
-    width:min(100%,62vh);
-    margin:0 auto;
+    display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
+    width:min(100%,62vh); margin:0 auto;
   }
   .math-opt{
-    padding:20px 10px;
-    min-height:clamp(64px,14vh,90px);
-    font-size:clamp(24px,7vw,40px);
-    font-weight:800;
-    color:var(--ink);
-    background:var(--btn-bg);
-    border:2px solid var(--btn-border);
-    border-radius:14px;
-    font-variant-numeric:tabular-nums;
-    cursor:pointer;
+    padding:20px 10px; min-height:clamp(64px,14vh,90px);
+    font-size:clamp(24px,7vw,40px); font-weight:800;
+    color:var(--ink); background:var(--btn-bg);
+    border:2px solid var(--btn-border); border-radius:14px;
+    font-variant-numeric:tabular-nums; cursor:pointer;
     transition:background .15s, border-color .15s, transform .05s;
     -webkit-appearance:none; appearance:none;
   }
-  .math-opt:hover:not(:disabled){
-    background:var(--btn-hover);
-    border-color:var(--primary);
-  }
+  .math-opt:hover:not(:disabled){background:var(--btn-hover); border-color:var(--primary);}
   .math-opt:active:not(:disabled){transform:translateY(1px);}
   .math-opt:disabled{opacity:.9; cursor:default;}
-  .math-opt.correct{
-    background:rgba(34,197,94,.25);
-    border-color:#22c55e;
-    color:#166534;
-  }
+  .math-opt.correct{background:rgba(34,197,94,.25); border-color:#22c55e; color:#166534;}
   body.dark .math-opt.correct{color:#86efac;}
-  .math-opt.wrong{
-    background:rgba(239,68,68,.20);
-    border-color:#ef4444;
-    color:#991b1b;
-  }
+  .math-opt.wrong{background:rgba(239,68,68,.20); border-color:#ef4444; color:#991b1b;}
   body.dark .math-opt.wrong{color:#fca5a5;}
-
-  /* Typed input */
-  .math-typed{
-    width:min(100%,62vh);
-    margin:0 auto;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-  }
+  .math-typed{width:min(100%,62vh); margin:0 auto; display:flex; flex-direction:column; gap:10px;}
   .math-typed-display{
     display:flex; align-items:center; justify-content:center;
     min-height:clamp(64px,12vh,90px);
-    font-size:clamp(30px,9vw,52px);
-    font-weight:800;
+    font-size:clamp(30px,9vw,52px); font-weight:800;
     font-variant-numeric:tabular-nums;
-    background:var(--board-bg);
-    border:3px solid var(--thick);
-    border-radius:14px;
-    color:var(--entry);
+    background:var(--board-bg); border:3px solid var(--thick);
+    border-radius:14px; color:var(--entry);
     box-shadow:var(--shadow);
     transition:background .15s, border-color .15s, color .15s;
   }
   .math-typed-display.empty{color:var(--muted);}
-  .math-typed-display.correct{
-    background:rgba(34,197,94,.22);
-    border-color:#22c55e;
-    color:#166534;
-  }
+  .math-typed-display.correct{background:rgba(34,197,94,.22); border-color:#22c55e; color:#166534;}
   body.dark .math-typed-display.correct{color:#86efac;}
-  .math-typed-display.wrong{
-    background:rgba(239,68,68,.20);
-    border-color:#ef4444;
-    color:#991b1b;
-  }
+  .math-typed-display.wrong{background:rgba(239,68,68,.20); border-color:#ef4444; color:#991b1b;}
   body.dark .math-typed-display.wrong{color:#fca5a5;}
-
-  .math-keypad{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:8px;
-  }
+  .math-keypad{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
   .math-key{
-    padding:14px 0;
-    min-height:clamp(52px,9vh,68px);
-    font-size:clamp(22px,6vw,32px);
-    font-weight:800;
-    border-radius:12px;
-    color:var(--ink);
-    background:var(--btn-bg);
-    border:2px solid var(--btn-border);
+    padding:14px 0; min-height:clamp(52px,9vh,68px);
+    font-size:clamp(22px,6vw,32px); font-weight:800;
+    border-radius:12px; color:var(--ink);
+    background:var(--btn-bg); border:2px solid var(--btn-border);
     -webkit-appearance:none; appearance:none;
   }
-  .math-key:hover:not(:disabled){
-    background:var(--btn-hover);
-    border-color:var(--primary);
-  }
+  .math-key:hover:not(:disabled){background:var(--btn-hover); border-color:var(--primary);}
   .math-key:active:not(:disabled){transform:translateY(1px);}
   .math-key-del{font-size:clamp(15px,3.8vw,19px);}
   .math-key-ok{
     background:linear-gradient(135deg,var(--primary),var(--primary-2));
-    color:var(--primary-ink);
-    border-color:transparent;
+    color:var(--primary-ink); border-color:transparent;
   }
   .math-key-ok:hover:not(:disabled){
     background:linear-gradient(135deg,var(--primary),var(--primary-2));
-    border-color:transparent;
-    filter:brightness(1.06);
+    border-color:transparent; filter:brightness(1.06);
   }
-
-  /* Per-operation stats */
   .math-op-stats{
-    display:flex;
-    gap:6px;
-    justify-content:center;
-    flex-wrap:wrap;
-    min-height:26px;
-    padding:0 4px;
+    display:flex; gap:6px; justify-content:center; flex-wrap:wrap;
+    min-height:26px; padding:0 4px;
   }
   .op-chip{
-    display:inline-flex;
-    align-items:center;
-    padding:3px 9px;
-    border-radius:999px;
-    background:var(--surface-2);
-    border:1px solid var(--btn-border);
-    font-weight:700;
-    font-size:12px;
-    color:var(--muted);
+    display:inline-flex; align-items:center;
+    padding:3px 9px; border-radius:999px;
+    background:var(--surface-2); border:1px solid var(--btn-border);
+    font-weight:700; font-size:12px; color:var(--muted);
   }
-  .op-chip .op-sym{
-    font-weight:800;
-    color:var(--ink-2);
-    margin-right:3px;
-  }
-  .op-chip.perfect{
-    background:rgba(34,197,94,.18);
-    border-color:rgba(34,197,94,.5);
-    color:var(--ink);
-  }
-  .op-chip.good{
-    background:rgba(34,197,94,.10);
-    border-color:rgba(34,197,94,.35);
-    color:var(--ink);
-  }
-  .op-chip.weak{
-    background:rgba(239,68,68,.12);
-    border-color:rgba(239,68,68,.4);
-    color:var(--ink);
-  }
-
-  /* Math settings */
+  .op-chip .op-sym{font-weight:800; color:var(--ink-2); margin-right:3px;}
+  .op-chip.perfect{background:rgba(34,197,94,.18); border-color:rgba(34,197,94,.5); color:var(--ink);}
+  .op-chip.good{background:rgba(34,197,94,.10); border-color:rgba(34,197,94,.35); color:var(--ink);}
+  .op-chip.weak{background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.4); color:var(--ink);}
   .math-settings-picker{position:relative; flex-shrink:0;}
   #mathSettingsBtn{
-    width:44px; height:44px;
-    min-width:44px; min-height:44px;
-    padding:0;
-    border-radius:50%;
-    font-size:18px;
-    font-weight:800;
-    display:flex; align-items:center; justify-content:center;
-    line-height:1;
+    width:44px; height:44px; min-width:44px; min-height:44px;
+    padding:0; border-radius:50%; font-size:18px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; line-height:1;
     -webkit-appearance:none; appearance:none;
   }
   .math-settings-menu{
-    position:absolute;
-    top:calc(100% + 8px);
-    right:0;
-    z-index:120;
-    width:250px;
-    max-width:80vw;
-    background:var(--surface);
-    border:1px solid var(--btn-border);
-    border-radius:14px;
-    padding:12px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
+    position:absolute; top:calc(100% + 8px); right:0; z-index:120;
+    width:250px; max-width:80vw;
+    background:var(--surface); border:1px solid var(--btn-border);
+    border-radius:14px; padding:12px;
+    display:flex; flex-direction:column; gap:10px;
     box-shadow:0 12px 36px rgba(0,0,0,.20), 0 2px 8px rgba(0,0,0,.08);
   }
-  .ms-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-  }
-  .ms-label{
-    font-size:12px;
-    font-weight:800;
-    color:var(--muted);
-    letter-spacing:.3px;
-    white-space:nowrap;
-  }
-  .ms-seg{
-    display:flex;
-    gap:3px;
-    background:var(--surface-2);
-    border:1px solid var(--btn-border);
-    border-radius:10px;
-    padding:3px;
-  }
+  .ms-row{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .ms-label{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.3px; white-space:nowrap;}
+  .ms-seg{display:flex; gap:3px; background:var(--surface-2); border:1px solid var(--btn-border); border-radius:10px; padding:3px;}
   .ms-seg button{
-    border:none;
-    background:transparent;
-    color:var(--muted);
-    padding:5px 7px;
-    min-height:30px;
-    min-width:0;
-    font-size:11px;
-    font-weight:800;
-    border-radius:8px;
-    box-shadow:none;
-    -webkit-appearance:none; appearance:none;
+    border:none; background:transparent; color:var(--muted);
+    padding:5px 7px; min-height:30px; min-width:0;
+    font-size:11px; font-weight:800; border-radius:8px;
+    box-shadow:none; -webkit-appearance:none; appearance:none;
   }
   .ms-seg button:hover{background:transparent; border:none;}
   .ms-seg button.active{
@@ -789,15 +663,140 @@
     filter:brightness(1.05);
   }
 
+  /* ============ SIMON ============ */
+  #simonBoard{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr 1fr;
+    width:min(100%,62vh);
+    aspect-ratio:1/1;
+    margin:0 auto;
+    border:3px solid var(--thick);
+    border-radius:18px;
+    overflow:hidden;
+    background:var(--surface-2);
+    gap:8px;
+    padding:8px;
+    box-shadow:var(--shadow);
+    user-select:none;
+    touch-action:manipulation;
+    transition:transform .2s ease;
+  }
+  .simon-btn{
+    border:none; padding:0; border-radius:12px;
+    cursor:pointer; position:relative; font:inherit;
+    -webkit-appearance:none; appearance:none;
+    background:var(--btn-color, #888);
+    transition:filter .12s ease, transform .1s ease, box-shadow .15s ease;
+    min-width:0; min-height:0;
+  }
+  .simon-btn:not(.active){filter:brightness(0.72) saturate(0.85);}
+  #simonBoard.your-turn .simon-btn:not(.active){filter:brightness(0.95) saturate(1);}
+  .simon-btn.active{
+    filter:brightness(1.45) saturate(1.25);
+    transform:scale(1.02);
+    box-shadow:0 0 28px 8px var(--btn-color, rgba(255,255,255,.5));
+  }
+  .simon-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px;}
+  .simon-btn:disabled{opacity:1; cursor:not-allowed;}
+
+  /* Color-blind patterns */
+  .simon-btn.pattern::after{
+    content:attr(data-pattern);
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:clamp(40px,15vw,90px);
+    font-weight:800;
+    color:rgba(255,255,255,.72);
+    text-shadow:0 2px 6px rgba(0,0,0,.45);
+    pointer-events:none;
+    line-height:1;
+  }
+
+  /* End-of-game reveal */
+  @keyframes simonReveal{
+    0%,100%{filter:brightness(1) saturate(1); transform:scale(1);}
+    50%{filter:brightness(1.7) saturate(1.5); transform:scale(1.05); box-shadow:0 0 50px 15px var(--btn-color);}
+  }
+  .simon-btn.reveal{animation:simonReveal 1.5s ease;}
+
+  /* Best-beat celebration */
+  @keyframes simonBounce{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.03);}
+  }
+  #simonBoard.celebrate{animation:simonBounce .6s ease;}
+
+  /* Progress dots */
+  .simon-progress{
+    display:flex;
+    gap:6px;
+    justify-content:center;
+    align-items:center;
+    min-height:16px;
+    padding:4px 0;
+  }
+  .simon-dot{
+    width:10px; height:10px; border-radius:50%;
+    background:var(--surface-2);
+    border:1.5px solid var(--btn-border);
+    transition:background .15s, border-color .15s;
+  }
+  .simon-dot.filled{background:var(--ok); border-color:var(--ok);}
+
+  /* Speed chip */
+  .simon-speed-chip{
+    display:inline-flex; align-items:center;
+    padding:3px 9px; border-radius:999px;
+    background:var(--surface-2); border:1px solid var(--btn-border);
+    font-weight:800; font-size:12px;
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* Simon settings */
+  .simon-settings-picker{position:relative; flex-shrink:0;}
+  #simonSettingsBtn{
+    width:44px; height:44px; min-width:44px; min-height:44px;
+    padding:0; border-radius:50%; font-size:18px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; line-height:1;
+    -webkit-appearance:none; appearance:none;
+  }
+  .simon-settings-menu{
+    position:absolute; top:calc(100% + 8px); right:0; z-index:120;
+    width:250px; max-width:80vw;
+    background:var(--surface); border:1px solid var(--btn-border);
+    border-radius:14px; padding:12px;
+    display:flex; flex-direction:column; gap:10px;
+    box-shadow:0 12px 36px rgba(0,0,0,.20), 0 2px 8px rgba(0,0,0,.08);
+  }
+
+  #simonRound,#simonBest{
+    font-weight:800; font-size:14px; color:var(--ink-2);
+    font-variant-numeric:tabular-nums;
+  }
+  #simonStatus{font-weight:800; font-size:14px; color:var(--ok);}
+  .simon-status-right{display:flex; gap:8px; align-items:center;}
+  .icon-btn{
+    padding:4px 6px; min-height:32px; min-width:36px;
+    font-size:16px; line-height:1; border-radius:10px;
+    border:1px solid var(--btn-border); background:var(--btn-bg);
+    color:var(--ink); cursor:pointer;
+    -webkit-appearance:none; appearance:none;
+  }
+  .icon-btn:hover{background:var(--btn-hover); border-color:var(--primary);}
+  .icon-btn:active{transform:translateY(1px);}
+  .icon-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px;}
+
   @media (orientation:landscape) and (max-height:500px){
-    #board,#wsBoard,#memBoard{width:min(100%,88vh);}
+    #board,#wsBoard,#memBoard,#simonBoard{width:min(100%,88vh);}
     .math-question,.math-answers,.math-typed{width:min(100%,88vh);}
   }
   @media (max-width:380px){
-    .mode-switch button{font-size:9px; padding:8px 1px;}
-    #themeBtn{padding:8px 8px; font-size:11px;}
+    .mode-switch button{font-size:8px; padding:8px 1px;}
+    #themeBtn{padding:8px 6px; font-size:10px;}
     .theme-swatch{width:36px; height:36px; min-width:36px; min-height:36px;}
-    #mathSettingsBtn{width:38px; height:38px; min-width:38px; min-height:38px; font-size:16px;}
+    #mathSettingsBtn,#simonSettingsBtn{width:38px; height:38px; min-width:38px; min-height:38px; font-size:16px;}
   }
 </style>
 </head>
@@ -810,6 +809,7 @@
       <button id="modeWordSearch" role="tab" aria-selected="false">Words</button>
       <button id="modeMemory" role="tab" aria-selected="false">Memory</button>
       <button id="modeMath" role="tab" aria-selected="false">Math</button>
+      <button id="modeSimon" role="tab" aria-selected="false">Simon</button>
     </div>
 
     <div class="theme-picker" id="themePicker">
@@ -913,7 +913,6 @@
           <option value="medium" selected>Medium</option>
           <option value="hard">Hard</option>
         </select>
-
         <div class="math-settings-picker" id="mathSettingsPicker">
           <button id="mathSettingsBtn" title="Math settings" aria-label="Math settings" aria-haspopup="true" aria-expanded="false">⚙</button>
           <div id="mathSettingsMenu" class="math-settings-menu" hidden>
@@ -949,11 +948,9 @@
             </div>
           </div>
         </div>
-
         <button id="mathNewBtn" class="primary-btn">New</button>
       </div>
     </header>
-
     <div class="bar">
       <div class="math-timers">
         <span id="mathTimer">00:00</span>
@@ -961,11 +958,8 @@
       </div>
       <span id="mathStatus" aria-live="polite"></span>
     </div>
-
     <div id="mathQuestion" class="math-question"></div>
-
     <div id="mathAnswers" class="math-answers"></div>
-
     <div id="mathTyped" class="math-typed" hidden>
       <div class="math-typed-display empty" id="mathTypedDisplay">?</div>
       <div class="math-keypad" id="mathKeypad">
@@ -983,11 +977,64 @@
         <button class="math-key math-key-ok" data-key="ok">OK</button>
       </div>
     </div>
-
     <div class="bar mem-stats">
       <span id="mathStats">Correct: 0 · Wrong: 0 · Streak: 0 · Best: 0</span>
     </div>
     <div id="mathOpStats" class="math-op-stats"></div>
+  </div>
+
+  <div id="simonView" hidden>
+    <header>
+      <h1>Simon</h1>
+      <div class="controls">
+        <div class="simon-settings-picker" id="simonSettingsPicker">
+          <button id="simonSettingsBtn" title="Simon settings" aria-label="Simon settings" aria-haspopup="true" aria-expanded="false">⚙</button>
+          <div id="simonSettingsMenu" class="simon-settings-menu" hidden>
+            <div class="ms-row">
+              <span class="ms-label">Grid</span>
+              <div class="ms-seg" data-setting="gridSize">
+                <button data-val="4" class="active">4</button>
+                <button data-val="6">6</button>
+                <button data-val="9">9</button>
+              </div>
+            </div>
+            <div class="ms-row">
+              <span class="ms-label">Speed</span>
+              <div class="ms-seg" data-setting="speed">
+                <button data-val="slow">Slow</button>
+                <button data-val="normal" class="active">Normal</button>
+                <button data-val="fast">Fast</button>
+              </div>
+            </div>
+            <div class="ms-row">
+              <span class="ms-label">Mode</span>
+              <div class="ms-seg" data-setting="roundMode">
+                <button data-val="endless" class="active">Endless</button>
+                <button data-val="10">10</button>
+              </div>
+            </div>
+            <div class="ms-row">
+              <span class="ms-label">Patterns</span>
+              <div class="ms-seg" data-setting="patterns">
+                <button data-val="0" class="active">Off</button>
+                <button data-val="1">On</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button id="simonStartBtn" class="primary-btn">Start</button>
+      </div>
+    </header>
+    <div class="bar">
+      <span><span id="simonRound">Round 1</span> · <span id="simonBest">Best 0</span></span>
+      <span class="simon-status-right">
+        <span id="simonSpeedChip" class="simon-speed-chip" title="Current speed multiplier">×1.00</span>
+        <span id="simonStatus" aria-live="polite">Tap Start</span>
+        <button id="simonSoundBtn" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+      </span>
+    </div>
+    <div id="simonProgress" class="simon-progress"></div>
+    <div id="simonBoard" role="grid" aria-label="Simon game board"></div>
   </div>
 
 </div>
@@ -1076,10 +1123,12 @@ const sudokuView=document.getElementById('sudokuView');
 const wordSearchView=document.getElementById('wordSearchView');
 const memoryView=document.getElementById('memoryView');
 const mathView=document.getElementById('mathView');
+const simonView=document.getElementById('simonView');
 const modeSudoku=document.getElementById('modeSudoku');
 const modeWordSearch=document.getElementById('modeWordSearch');
 const modeMemory=document.getElementById('modeMemory');
 const modeMath=document.getElementById('modeMath');
+const modeSimon=document.getElementById('modeSimon');
 
 /* ============ SUDOKU ============ */
 let puzzle=[],solution=[],values=[],notes=[],given=[];
@@ -1558,7 +1607,7 @@ wsBoardEl.addEventListener('pointercancel',function(){
   wsDragging=false;wsSelPath=[];wsSelStart=-1;wsUpdateHighlights();
 });
 
-/* ============ MEMORY (picture cards) ============ */
+/* ============ MEMORY ============ */
 const MEM_POOL=[
   {sym:'🐶',name:'dog'},{sym:'🐱',name:'cat'},{sym:'🦊',name:'fox'},
   {sym:'🐸',name:'frog'},{sym:'🐼',name:'panda'},{sym:'🦁',name:'lion'},
@@ -1628,50 +1677,33 @@ function buildMemoryBoard(){
     el.className='mem-card';
     el.setAttribute('role','button');
     el.setAttribute('tabindex','0');
-
-    const inner=document.createElement('div');
-    inner.className='mem-card-inner';
-
-    const front=document.createElement('div');
-    front.className='mem-face mem-front';
-
-    const back=document.createElement('div');
-    back.className='mem-face mem-back';
-    const span=document.createElement('span');
-    span.textContent=card.sym;
+    const inner=document.createElement('div');inner.className='mem-card-inner';
+    const front=document.createElement('div');front.className='mem-face mem-front';
+    const back=document.createElement('div');back.className='mem-face mem-back';
+    const span=document.createElement('span');span.textContent=card.sym;
     back.appendChild(span);
-
-    inner.appendChild(front);
-    inner.appendChild(back);
-    el.appendChild(inner);
-
+    inner.appendChild(front);inner.appendChild(back);el.appendChild(inner);
     (function(index){
       el.addEventListener('click',function(){memCardClick(index);});
       el.addEventListener('keydown',function(e){
         if(e.key==='Enter'||e.key===' '){e.preventDefault();memCardClick(index);}
       });
     })(i);
-
     memBoardEl.appendChild(el);
     memCardEls.push(el);
   }
-  updateMemoryCards();
-  updateMemoryStats();
-  memEnsureHeight();
+  updateMemoryCards();updateMemoryStats();memEnsureHeight();
 }
 function memEnsureHeight(){
   if(!memBoardEl)return;
   requestAnimationFrame(function(){
     const w=memBoardEl.clientWidth;
-    if(w>0&&memBoardEl.clientHeight<w*0.5){
-      memBoardEl.style.height=w+'px';
-    }
+    if(w>0&&memBoardEl.clientHeight<w*0.5){memBoardEl.style.height=w+'px';}
   });
 }
 function updateMemoryCards(){
   for(let i=0;i<memCards.length;i++){
-    const c=memCards[i];
-    const el=memCardEls[i];
+    const c=memCards[i],el=memCardEls[i];
     if(!el)continue;
     el.classList.toggle('flipped',c.flipped);
     el.classList.toggle('matched',c.matched);
@@ -1690,8 +1722,7 @@ function memCardClick(idx){
   const card=memCards[idx];
   if(!card||card.matched||card.flipped)return;
   if(!memStarted)memStartTimer();
-  card.flipped=true;
-  updateMemoryCards();
+  card.flipped=true;updateMemoryCards();
   if(memFirst===null){memFirst=idx;return;}
   if(memFirst===idx)return;
   memMoves++;
@@ -1730,9 +1761,7 @@ function memPeek(){
   if(memSolved||memLocked)return;
   memLocked=true;
   memBoardEl.classList.add('peek');
-  setTimeout(function(){
-    memBoardEl.classList.remove('peek');memLocked=false;
-  },1200);
+  setTimeout(function(){memBoardEl.classList.remove('peek');memLocked=false;},1200);
 }
 window.addEventListener('resize',memEnsureHeight);
 window.addEventListener('orientationchange',function(){setTimeout(memEnsureHeight,200);});
@@ -1749,11 +1778,9 @@ const mathTypedDisplay=document.getElementById('mathTypedDisplay');
 const mathKeypadEl=document.getElementById('mathKeypad');
 const mathCountdownEl=document.getElementById('mathCountdown');
 const mathOpStatsEl=document.getElementById('mathOpStats');
-const mathSettingsPicker=document.getElementById('mathSettingsPicker');
 const mathSettingsBtn=document.getElementById('mathSettingsBtn');
 const mathSettingsMenu=document.getElementById('mathSettingsMenu');
 
-/* settings */
 const mathSettings={answerMode:'choices',countdown:0,timer:true,sound:false};
 (function loadMathSettings(){
   try{
@@ -1771,7 +1798,6 @@ function saveMathSettings(){
   try{localStorage.setItem('math-settings',JSON.stringify(mathSettings));}catch(e){}
 }
 
-/* state */
 let mathCurrent=null;
 let mathCorrect=0,mathWrong=0,mathStreak=0,mathBest=0;
 let mathByOp={'+':{c:0,w:0},'−':{c:0,w:0},'×':{c:0,w:0},'÷':{c:0,w:0}};
@@ -1784,7 +1810,6 @@ let mathAudioCtx=null;
 
 function mathRand(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
 
-/* sound */
 function mathBeep(freq,dur){
   if(!mathSettings.sound)return;
   try{
@@ -1793,8 +1818,7 @@ function mathBeep(freq,dur){
     const o=mathAudioCtx.createOscillator();
     const g=mathAudioCtx.createGain();
     o.connect(g);g.connect(mathAudioCtx.destination);
-    o.frequency.value=freq;
-    o.type='sine';
+    o.frequency.value=freq;o.type='sine';
     const t=mathAudioCtx.currentTime;
     g.gain.setValueAtTime(0.0001,t);
     g.gain.exponentialRampToValueAtTime(0.18,t+0.01);
@@ -1803,16 +1827,12 @@ function mathBeep(freq,dur){
   }catch(err){}
 }
 
-/* timer */
 function mathUpdateTimerDisplay(){
   if(!mathSettings.timer){mathTimerEl.textContent='Off';return;}
   mathTimerEl.textContent=fmtTime(mathElapsed);
 }
 function mathStartTimer(){
-  mathStopTimer();
-  mathStarted=true;
-  mathElapsed=0;
-  mathTimerStart=Date.now();
+  mathStopTimer();mathStarted=true;mathElapsed=0;mathTimerStart=Date.now();
   mathUpdateTimerDisplay();
   if(mathSettings.timer){
     mathTimerId=setInterval(function(){
@@ -1822,8 +1842,7 @@ function mathStartTimer(){
   }
 }
 function mathResumeTimer(){
-  mathStopTimer();
-  mathTimerStart=Date.now()-mathElapsed;
+  mathStopTimer();mathTimerStart=Date.now()-mathElapsed;
   mathUpdateTimerDisplay();
   if(mathSettings.timer){
     mathTimerId=setInterval(function(){
@@ -1832,111 +1851,47 @@ function mathResumeTimer(){
     },250);
   }
 }
-function mathStopTimer(){
-  if(mathTimerId)clearInterval(mathTimerId);
-  mathTimerId=null;
-}
+function mathStopTimer(){if(mathTimerId)clearInterval(mathTimerId);mathTimerId=null;}
 
-/* countdown */
 function mathUpdateCountdownUI(){
   if(!mathCountdownEl)return;
-  if(mathCountdownTotal<=0||mathCountdownLeft<=0){
-    mathCountdownEl.hidden=true;
-    return;
-  }
+  if(mathCountdownTotal<=0||mathCountdownLeft<=0){mathCountdownEl.hidden=true;return;}
   mathCountdownEl.hidden=false;
   mathCountdownEl.textContent=mathCountdownLeft+'s';
   mathCountdownEl.classList.toggle('low',mathCountdownLeft<=3);
 }
-function mathStopCountdown(){
-  if(mathCountdownId){clearInterval(mathCountdownId);mathCountdownId=null;}
-}
+function mathStopCountdown(){if(mathCountdownId){clearInterval(mathCountdownId);mathCountdownId=null;}}
 function mathClearCountdown(){
-  mathStopCountdown();
-  mathCountdownTotal=0;
-  mathCountdownLeft=0;
-  mathUpdateCountdownUI();
+  mathStopCountdown();mathCountdownTotal=0;mathCountdownLeft=0;mathUpdateCountdownUI();
 }
 function mathStartCountdown(seconds){
-  mathStopCountdown();
-  mathCountdownTotal=seconds;
-  mathCountdownLeft=seconds;
+  mathStopCountdown();mathCountdownTotal=seconds;mathCountdownLeft=seconds;
   mathUpdateCountdownUI();
   if(seconds<=0)return;
   mathCountdownId=setInterval(function(){
-    if(mathLocked||!mathCurrent||mathCurrent.answered){
-      mathStopCountdown();
-      return;
-    }
-    mathCountdownLeft--;
-    mathUpdateCountdownUI();
-    if(mathCountdownLeft<=0){
-      mathStopCountdown();
-      mathTimeout();
-    }
+    if(mathLocked||!mathCurrent||mathCurrent.answered){mathStopCountdown();return;}
+    mathCountdownLeft--;mathUpdateCountdownUI();
+    if(mathCountdownLeft<=0){mathStopCountdown();mathTimeout();}
   },1000);
 }
-function mathPauseCountdown(){
-  mathStopCountdown();
-}
-function mathResumeCountdown(){
-  if(mathSettings.countdown>0&&mathCountdownLeft>0&&!mathLocked&&mathCurrent&&!mathCurrent.answered){
-    mathStopCountdown();
-    mathCountdownId=setInterval(function(){
-      if(mathLocked||!mathCurrent||mathCurrent.answered){
-        mathStopCountdown();
-        return;
-      }
-      mathCountdownLeft--;
-      mathUpdateCountdownUI();
-      if(mathCountdownLeft<=0){
-        mathStopCountdown();
-        mathTimeout();
-      }
-    },1000);
-  }
-}
+function mathPauseCountdown(){mathStopCountdown();}
 
-/* generator */
 function mathGenerate(difficulty){
   let a,b,op,answer;
   if(difficulty==='easy'){
-    if(Math.random()<0.5){
-      a=mathRand(1,20);b=mathRand(1,20);
-      op='+';answer=a+b;
-    }else{
-      a=mathRand(5,20);b=mathRand(1,a);
-      op='−';answer=a-b;
-    }
+    if(Math.random()<0.5){a=mathRand(1,20);b=mathRand(1,20);op='+';answer=a+b;}
+    else{a=mathRand(5,20);b=mathRand(1,a);op='−';answer=a-b;}
   }else if(difficulty==='medium'){
     const r=Math.random();
-    if(r<0.35){
-      a=mathRand(10,60);b=mathRand(10,60);
-      op='+';answer=a+b;
-    }else if(r<0.7){
-      a=mathRand(20,80);b=mathRand(5,a);
-      op='−';answer=a-b;
-    }else{
-      a=mathRand(2,10);b=mathRand(2,10);
-      op='×';answer=a*b;
-    }
+    if(r<0.35){a=mathRand(10,60);b=mathRand(10,60);op='+';answer=a+b;}
+    else if(r<0.7){a=mathRand(20,80);b=mathRand(5,a);op='−';answer=a-b;}
+    else{a=mathRand(2,10);b=mathRand(2,10);op='×';answer=a*b;}
   }else{
     const r=Math.random();
-    if(r<0.25){
-      a=mathRand(20,99);b=mathRand(20,99);
-      op='+';answer=a+b;
-    }else if(r<0.5){
-      a=mathRand(50,150);b=mathRand(10,a);
-      op='−';answer=a-b;
-    }else if(r<0.8){
-      a=mathRand(2,12);b=mathRand(2,12);
-      op='×';answer=a*b;
-    }else{
-      b=mathRand(2,12);
-      answer=mathRand(2,12);
-      a=b*answer;
-      op='÷';
-    }
+    if(r<0.25){a=mathRand(20,99);b=mathRand(20,99);op='+';answer=a+b;}
+    else if(r<0.5){a=mathRand(50,150);b=mathRand(10,a);op='−';answer=a-b;}
+    else if(r<0.8){a=mathRand(2,12);b=mathRand(2,12);op='×';answer=a*b;}
+    else{b=mathRand(2,12);answer=mathRand(2,12);a=b*answer;op='÷';}
   }
   return {text:a+' '+op+' '+b+' = ?',answer:answer,op:op};
 }
@@ -1955,16 +1910,12 @@ function mathMakeOptions(answer){
   while(opts.size<4){opts.add(answer+extra++);}
   return shuffle(Array.from(opts));
 }
-
-/* rendering */
 function mathUpdateTypedDisplay(){
   if(!mathTypedDisplay)return;
   if(mathTypedValue.length===0){
-    mathTypedDisplay.textContent='?';
-    mathTypedDisplay.classList.add('empty');
+    mathTypedDisplay.textContent='?';mathTypedDisplay.classList.add('empty');
   }else{
-    mathTypedDisplay.textContent=mathTypedValue;
-    mathTypedDisplay.classList.remove('empty');
+    mathTypedDisplay.textContent=mathTypedValue;mathTypedDisplay.classList.remove('empty');
   }
   mathTypedDisplay.classList.remove('correct','wrong');
 }
@@ -1974,117 +1925,72 @@ function mathEnableKeypad(enabled){
 }
 function mathRender(){
   if(!mathCurrent){
-    mathQEl.textContent='';
-    mathAnsEl.innerHTML='';
-    mathUpdateTypedDisplay();
-    return;
+    mathQEl.textContent='';mathAnsEl.innerHTML='';
+    mathUpdateTypedDisplay();return;
   }
   mathQEl.textContent=mathCurrent.text;
-
-  /* choices */
   mathAnsEl.innerHTML='';
   if(mathSettings.answerMode==='choices'){
     mathCurrent.options.forEach(function(val){
       const b=document.createElement('button');
-      b.className='math-opt';
-      b.textContent=String(val);
+      b.className='math-opt';b.textContent=String(val);
       b.addEventListener('click',function(){mathSubmitAnswer(val,b);});
       mathAnsEl.appendChild(b);
     });
   }
-
-  /* typed */
-  mathTypedValue='';
-  mathUpdateTypedDisplay();
+  mathTypedValue='';mathUpdateTypedDisplay();
   mathEnableKeypad(!mathLocked&&!mathCurrent.answered);
   mathTypedDisplay.classList.remove('correct','wrong');
 }
 function mathNewQuestion(){
   const q=mathGenerate(mathDiffEl.value);
-  mathCurrent={
-    text:q.text,
-    answer:q.answer,
-    op:q.op,
-    options:mathMakeOptions(q.answer),
-    answered:false
-  };
-  mathTypedValue='';
-  mathStatusEl.textContent='';
-  mathStatusEl.style.color='';
+  mathCurrent={text:q.text,answer:q.answer,op:q.op,options:mathMakeOptions(q.answer),answered:false};
+  mathTypedValue='';mathStatusEl.textContent='';mathStatusEl.style.color='';
   mathRender();
-  if(!mathView.hidden&&mathSettings.countdown>0){
-    mathStartCountdown(mathSettings.countdown);
-  }else{
-    mathClearCountdown();
-  }
+  if(!mathView.hidden&&mathSettings.countdown>0)mathStartCountdown(mathSettings.countdown);
+  else mathClearCountdown();
 }
-
-/* answer submission */
 function mathSubmitAnswer(val,sourceBtn){
   if(mathLocked||!mathCurrent||mathCurrent.answered)return;
-  mathCurrent.answered=true;
-  mathLocked=true;
-  mathStopCountdown();
-
+  mathCurrent.answered=true;mathLocked=true;mathStopCountdown();
   if(!mathStarted)mathStartTimer();
-
   const correctVal=mathCurrent.answer;
   const isCorrect=(val!==null&&Number(val)===correctVal);
   const op=mathCurrent.op;
-  if(op&&mathByOp[op]){
-    if(isCorrect)mathByOp[op].c++;else mathByOp[op].w++;
-  }
-
+  if(op&&mathByOp[op]){if(isCorrect)mathByOp[op].c++;else mathByOp[op].w++;}
   if(isCorrect){
-    mathCorrect++;
-    mathStreak++;
+    mathCorrect++;mathStreak++;
     if(mathStreak>mathBest)mathBest=mathStreak;
-    mathStatusEl.textContent='Correct!';
-    mathStatusEl.style.color='';
+    mathStatusEl.textContent='Correct!';mathStatusEl.style.color='';
     mathBeep(660,120);
   }else{
-    mathWrong++;
-    mathStreak=0;
+    mathWrong++;mathStreak=0;
     mathStatusEl.textContent=(val===null)?('Time! '+correctVal):('Answer: '+correctVal);
     mathStatusEl.style.color='var(--bad)';
     mathBeep(180,200);
   }
-  mathUpdateStats();
-  mathUpdateOpStatsUI();
-
+  mathUpdateStats();mathUpdateOpStatsUI();
   if(mathSettings.answerMode==='choices'){
     const btns=mathAnsEl.querySelectorAll('.math-opt');
     for(let i=0;i<btns.length;i++){
-      const b=btns[i];
-      const v=Number(b.textContent);
+      const b=btns[i];const v=Number(b.textContent);
       if(v===correctVal)b.classList.add('correct');
       if(sourceBtn&&b===sourceBtn&&!isCorrect)b.classList.add('wrong');
       b.disabled=true;
     }
   }else{
-    if(isCorrect){
-      mathTypedDisplay.classList.add('correct');
-    }else{
-      mathTypedDisplay.classList.add('wrong');
-    }
+    if(isCorrect)mathTypedDisplay.classList.add('correct');
+    else mathTypedDisplay.classList.add('wrong');
     mathEnableKeypad(false);
   }
-
   const delay=isCorrect?450:1400;
   setTimeout(function(){
     mathLocked=false;
-    if(mathSettings.answerMode==='type'){
-      mathTypedDisplay.classList.remove('correct','wrong');
-    }
+    if(mathSettings.answerMode==='type')mathTypedDisplay.classList.remove('correct','wrong');
     mathNewQuestion();
   },delay);
 }
-function mathTimeout(){
-  if(mathLocked||!mathCurrent||mathCurrent.answered)return;
-  mathSubmitAnswer(null,null);
-}
-
-/* stats */
+function mathTimeout(){if(mathLocked||!mathCurrent||mathCurrent.answered)return;mathSubmitAnswer(null,null);}
 function mathUpdateStats(){
   mathStatsEl.textContent='Correct: '+mathCorrect+' · Wrong: '+mathWrong+' · Streak: '+mathStreak+' · Best: '+mathBest;
 }
@@ -2094,11 +2000,8 @@ function mathUpdateOpStatsUI(){
   ops.forEach(function(op){
     const st=mathByOp[op]||{c:0,w:0};
     const attempts=st.c+st.w;
-    const chip=document.createElement('span');
-    chip.className='op-chip';
-    const sym=document.createElement('span');
-    sym.className='op-sym';
-    sym.textContent=op;
+    const chip=document.createElement('span');chip.className='op-chip';
+    const sym=document.createElement('span');sym.className='op-sym';sym.textContent=op;
     chip.appendChild(sym);
     chip.appendChild(document.createTextNode(st.c+'/'+attempts));
     if(attempts>0){
@@ -2114,28 +2017,19 @@ function mathResetStats(){
   mathCorrect=0;mathWrong=0;mathStreak=0;mathBest=0;
   mathByOp={'+':{c:0,w:0},'−':{c:0,w:0},'×':{c:0,w:0},'÷':{c:0,w:0}};
 }
-
-/* keypad */
 mathKeypadEl.addEventListener('click',function(e){
   const key=e.target.closest('.math-key');
   if(!key||key.disabled)return;
   if(mathLocked||!mathCurrent||mathCurrent.answered)return;
   const k=key.dataset.key;
-  if(k==='del'){
-    mathTypedValue=mathTypedValue.slice(0,-1);
-    mathUpdateTypedDisplay();
-  }else if(k==='ok'){
-    if(mathTypedValue.length===0)return;
-    mathSubmitAnswer(Number(mathTypedValue),null);
-  }else{
+  if(k==='del'){mathTypedValue=mathTypedValue.slice(0,-1);mathUpdateTypedDisplay();}
+  else if(k==='ok'){if(mathTypedValue.length===0)return;mathSubmitAnswer(Number(mathTypedValue),null);}
+  else{
     if(mathTypedValue.length>=6)return;
     if(mathTypedValue==='0')mathTypedValue='';
-    mathTypedValue+=k;
-    mathUpdateTypedDisplay();
+    mathTypedValue+=k;mathUpdateTypedDisplay();
   }
 });
-
-/* settings UI */
 function mathUpdateSettingsUI(){
   const segs=mathSettingsMenu.querySelectorAll('.ms-seg');
   segs.forEach(function(seg){
@@ -2167,30 +2061,19 @@ mathSettingsMenu.addEventListener('click',function(e){
   const setting=seg.dataset.setting;
   const val=btn.dataset.val;
   if(setting==='answerMode'){
-    mathSettings.answerMode=val;
-    mathTypedValue='';
-    mathUpdateTypedDisplay();
+    mathSettings.answerMode=val;mathTypedValue='';mathUpdateTypedDisplay();
     if(mathCurrent&&!mathCurrent.answered&&!mathLocked)mathRender();
   }else if(setting==='countdown'){
     mathSettings.countdown=Number(val);
     if(mathSettings.countdown>0&&mathCurrent&&!mathCurrent.answered&&!mathLocked){
       mathStartCountdown(mathSettings.countdown);
-    }else if(mathSettings.countdown===0){
-      mathClearCountdown();
-    }
+    }else if(mathSettings.countdown===0){mathClearCountdown();}
   }else if(setting==='timer'){
     mathSettings.timer=(val==='1');
-    if(mathSettings.timer){
-      if(mathStarted)mathResumeTimer();else mathStartTimer();
-    }else{
-      mathStopTimer();
-      mathTimerEl.textContent='Off';
-    }
-  }else if(setting==='sound'){
-    mathSettings.sound=(val==='1');
-  }
-  saveMathSettings();
-  mathUpdateSettingsUI();
+    if(mathSettings.timer){if(mathStarted)mathResumeTimer();else mathStartTimer();}
+    else{mathStopTimer();mathTimerEl.textContent='Off';}
+  }else if(setting==='sound'){mathSettings.sound=(val==='1');}
+  saveMathSettings();mathUpdateSettingsUI();
 });
 document.addEventListener('click',function(e){
   if(mathSettingsMenu&&!mathSettingsMenu.hidden&&!e.target.closest('.math-settings-picker')){
@@ -2198,38 +2081,440 @@ document.addEventListener('click',function(e){
     mathSettingsBtn.setAttribute('aria-expanded','false');
   }
 });
-
-/* new game / init */
 function mathNewGame(){
-  mathStopTimer();
-  mathClearCountdown();
-  mathStarted=false;
-  mathElapsed=0;
+  mathStopTimer();mathClearCountdown();
+  mathStarted=false;mathElapsed=0;
   mathTimerEl.textContent=mathSettings.timer?'00:00':'Off';
-  mathResetStats();
-  mathLocked=false;
-  mathTypedValue='';
-  mathUpdateStats();
-  mathUpdateOpStatsUI();
-  mathUpdateTypedDisplay();
-  mathNewQuestion();
-  mathStartTimer();
+  mathResetStats();mathLocked=false;mathTypedValue='';
+  mathUpdateStats();mathUpdateOpStatsUI();mathUpdateTypedDisplay();
+  mathNewQuestion();mathStartTimer();
 }
 function mathInit(){
-  mathUpdateSettingsUI();
-  mathResetStats();
-  mathNewQuestion();
+  mathUpdateSettingsUI();mathResetStats();mathNewQuestion();
   mathStarted=false;
   mathTimerEl.textContent=mathSettings.timer?'00:00':'Off';
-  mathUpdateStats();
-  mathUpdateOpStatsUI();
-  mathUpdateTypedDisplay();
+  mathUpdateStats();mathUpdateOpStatsUI();mathUpdateTypedDisplay();
   mathClearCountdown();
 }
+
+/* ============ SIMON ============ */
+const simonBoardEl=document.getElementById('simonBoard');
+const simonStartBtn=document.getElementById('simonStartBtn');
+const simonSoundBtn=document.getElementById('simonSoundBtn');
+const simonRoundEl=document.getElementById('simonRound');
+const simonBestEl=document.getElementById('simonBest');
+const simonStatusEl=document.getElementById('simonStatus');
+const simonProgressEl=document.getElementById('simonProgress');
+const simonSpeedChipEl=document.getElementById('simonSpeedChip');
+const simonSettingsBtn=document.getElementById('simonSettingsBtn');
+const simonSettingsMenu=document.getElementById('simonSettingsMenu');
+
+const SIMON_COLORS_4=['#22c55e','#ef4444','#f59e0b','#3b82f6'];
+const SIMON_COLORS_6=['#22c55e','#ef4444','#f59e0b','#3b82f6','#a855f7','#ec4899'];
+const SIMON_COLORS_9=['#22c55e','#ef4444','#f59e0b','#3b82f6','#a855f7','#ec4899','#06b6d4','#84cc16','#f97316'];
+const SIMON_PATTERNS=['●','▲','■','★','◆','✚','✖','♥','♣'];
+const SIMON_TONES_BASE=[261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25,783.99];
+
+const SIMON_SPEEDS={
+  slow:{flash:700,gap:250},
+  normal:{flash:500,gap:180},
+  fast:{flash:350,gap:120}
+};
+
+const simonSettings={
+  gridSize:4,
+  speed:'normal',
+  roundMode:'endless',
+  patterns:false
+};
+(function loadSimonSettings(){
+  try{
+    const raw=localStorage.getItem('simon-settings');
+    if(raw){
+      const s=JSON.parse(raw);
+      if([4,6,9].indexOf(Number(s.gridSize))!==-1)simonSettings.gridSize=Number(s.gridSize);
+      if(['slow','normal','fast'].indexOf(s.speed)!==-1)simonSettings.speed=s.speed;
+      if(['endless','10'].indexOf(s.roundMode)!==-1)simonSettings.roundMode=s.roundMode;
+      if(typeof s.patterns==='boolean')simonSettings.patterns=s.patterns;
+    }
+  }catch(e){}
+})();
+function saveSimonSettings(){
+  try{localStorage.setItem('simon-settings',JSON.stringify(simonSettings));}catch(e){}
+}
+
+let simonSequence=[];
+let simonInputIndex=0;
+let simonScore=0;
+let simonBest=0;
+let simonState='idle';
+let simonPlaybackToken=0;
+let simonSound=true;
+let simonAudioCtx=null;
+let simonBtnEls=[];
+let simonLastMissedIdx=-1;
+const simonRoundLimit=10;
+
+try{const b=Number(localStorage.getItem('simon-best'));if(isFinite(b)&&b>0)simonBest=b;}catch(e){}
+try{simonSound=localStorage.getItem('simon-sound')!=='0';}catch(e){}
+
+function simonGridLayout(count){
+  if(count===6)return{cols:3,rows:2};
+  if(count===9)return{cols:3,rows:3};
+  return{cols:2,rows:2};
+}
+
+function simonBuildBoard(count){
+  const layout=simonGridLayout(count);
+  simonBoardEl.style.gridTemplateColumns='repeat('+layout.cols+', 1fr)';
+  simonBoardEl.style.gridTemplateRows='repeat('+layout.rows+', 1fr)';
+  simonBoardEl.innerHTML='';
+  simonBtnEls=[];
+  const colors=count===4?SIMON_COLORS_4:count===6?SIMON_COLORS_6:SIMON_COLORS_9;
+  for(let i=0;i<count;i++){
+    const b=document.createElement('button');
+    b.className='simon-btn';
+    b.dataset.i=String(i);
+    b.style.setProperty('--btn-color',colors[i]);
+    b.dataset.pattern=SIMON_PATTERNS[i]||String(i+1);
+    b.setAttribute('aria-label','Button '+(i+1));
+    (function(idx){
+      b.addEventListener('click',function(){simonPress(idx);});
+    })(i);
+    simonBtnEls.push(b);
+    simonBoardEl.appendChild(b);
+  }
+  simonApplyPatterns();
+}
+
+function simonApplyPatterns(){
+  for(let i=0;i<simonBtnEls.length;i++){
+    simonBtnEls[i].classList.toggle('pattern',simonSettings.patterns);
+  }
+}
+
+function simonToneForIndex(idx){
+  return SIMON_TONES_BASE[idx]||SIMON_TONES_BASE[0];
+}
+
+function simonPlayTone(idx,duration){
+  if(!simonSound)return;
+  try{
+    if(!simonAudioCtx)simonAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(simonAudioCtx.state==='suspended')simonAudioCtx.resume();
+    const o=simonAudioCtx.createOscillator();
+    const g=simonAudioCtx.createGain();
+    o.connect(g);g.connect(simonAudioCtx.destination);
+    o.frequency.value=simonToneForIndex(idx);
+    o.type='sine';
+    const t=simonAudioCtx.currentTime;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.22,t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+duration/1000);
+    o.start(t);o.stop(t+duration/1000);
+  }catch(e){}
+}
+
+function simonPlayFailSound(){
+  if(!simonSound)return;
+  const notes=[440,349.23,261.63,196];
+  notes.forEach(function(f,i){
+    setTimeout(function(){
+      try{
+        if(!simonAudioCtx)simonAudioCtx=new (window.AudioContext||window.webkitAudioContext)();
+        if(simonAudioCtx.state==='suspended')simonAudioCtx.resume();
+        const o=simonAudioCtx.createOscillator();
+        const g=simonAudioCtx.createGain();
+        o.connect(g);g.connect(simonAudioCtx.destination);
+        o.frequency.value=f;o.type='triangle';
+        const t=simonAudioCtx.currentTime;
+        g.gain.setValueAtTime(0.0001,t);
+        g.gain.exponentialRampToValueAtTime(0.18,t+0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
+        o.start(t);o.stop(t+0.25);
+      }catch(e){}
+    },i*180);
+  });
+}
+
+function simonRandom(){return Math.floor(Math.random()*simonSettings.gridSize);}
+
+function simonCurrentFlashDuration(){
+  const base=SIMON_SPEEDS[simonSettings.speed]||SIMON_SPEEDS.normal;
+  const round=simonScore;
+  const factor=Math.max(0.6,1-round*0.05);
+  return{
+    flash:Math.max(180,Math.round(base.flash*factor)),
+    gap:Math.max(60,Math.round(base.gap*factor)),
+    factor:factor
+  };
+}
+
+function simonFlash(idx,duration){
+  const btn=simonBtnEls[idx];
+  if(!btn)return;
+  btn.classList.add('active');
+  simonPlayTone(idx,duration);
+  setTimeout(function(){btn.classList.remove('active');},duration);
+}
+
+function simonRenderProgress(){
+  simonProgressEl.innerHTML='';
+  if(simonState!=='input')return;
+  for(let i=0;i<simonSequence.length;i++){
+    const d=document.createElement('span');
+    d.className='simon-dot'+(i<simonInputIndex?' filled':'');
+    simonProgressEl.appendChild(d);
+  }
+}
+
+function simonUpdateUI(){
+  simonRoundEl.textContent=simonSettings.roundMode==='10'
+    ?'Round '+(simonScore+1)+'/'+simonRoundLimit
+    :'Round '+(simonScore+1);
+  simonBestEl.textContent='Best '+simonBest;
+
+  const speed=simonCurrentFlashDuration();
+  const mult=(1/speed.factor).toFixed(2);
+  simonSpeedChipEl.textContent='×'+mult;
+
+  const isInput=simonState==='input';
+  simonBoardEl.classList.toggle('your-turn',isInput);
+  for(let i=0;i<simonBtnEls.length;i++){
+    simonBtnEls[i].disabled=!isInput;
+  }
+
+  if(simonState==='idle'){
+    simonStartBtn.textContent='Start';
+    simonStatusEl.textContent='Tap Start';
+    simonStatusEl.style.color='';
+  }else if(simonState==='showing'||simonState==='pause'){
+    simonStartBtn.textContent='Restart';
+    simonStatusEl.textContent='Watch...';
+    simonStatusEl.style.color='var(--muted)';
+  }else if(simonState==='input'){
+    simonStartBtn.textContent='Restart';
+    simonStatusEl.textContent='Your turn!';
+    simonStatusEl.style.color='';
+  }else if(simonState==='gameover'){
+    simonStartBtn.textContent='Play Again';
+    simonStatusEl.style.color='var(--bad)';
+  }else if(simonState==='complete'){
+    simonStartBtn.textContent='Play Again';
+    simonStatusEl.style.color='var(--ok)';
+  }
+
+  simonRenderProgress();
+}
+
+function simonPlaySequence(){
+  const gen=simonPlaybackToken;
+  const speed=simonCurrentFlashDuration();
+  let i=0;
+  function step(){
+    if(gen!==simonPlaybackToken)return;
+    if(simonState!=='showing')return;
+    if(i>=simonSequence.length){
+      simonState='input';simonInputIndex=0;
+      simonUpdateUI();return;
+    }
+    const idx=simonSequence[i++];
+    simonFlash(idx,speed.flash);
+    setTimeout(step,speed.flash+speed.gap);
+  }
+  step();
+}
+
+function simonRevealExpected(){
+  if(simonLastMissedIdx<0||simonLastMissedIdx>=simonBtnEls.length)return;
+  const btn=simonBtnEls[simonLastMissedIdx];
+  if(!btn)return;
+  btn.classList.add('reveal');
+  simonPlayTone(simonLastMissedIdx,400);
+  setTimeout(function(){btn.classList.remove('reveal');},1500);
+}
+
+function simonNewGame(){
+  simonPlaybackToken++;
+  const gen=simonPlaybackToken;
+  for(let i=0;i<simonBtnEls.length;i++){
+    simonBtnEls[i].classList.remove('active','reveal');
+  }
+  simonBoardEl.classList.remove('celebrate');
+  simonSequence=[simonRandom()];
+  simonInputIndex=0;
+  simonScore=0;
+  simonLastMissedIdx=-1;
+  simonState='showing';
+  simonUpdateUI();
+  setTimeout(function(){
+    if(gen!==simonPlaybackToken)return;
+    if(simonState!=='showing')return;
+    simonPlaySequence();
+  },400);
+}
+
+function simonPress(idx){
+  if(simonState!=='input')return;
+  if(idx<0||idx>=simonSettings.gridSize)return;
+  simonFlash(idx,200);
+  const expected=simonSequence[simonInputIndex];
+  if(expected!==idx){
+    simonLastMissedIdx=expected;
+    simonState='gameover';
+    simonPlaybackToken++;
+    if(simonScore>simonBest){
+      simonBest=simonScore;
+      try{localStorage.setItem('simon-best',String(simonBest));}catch(e){}
+    }
+    simonUpdateUI();
+    simonStatusEl.textContent='Missed! Expected: '+(expected+1);
+    simonStatusEl.style.color='var(--bad)';
+    simonPlayFailSound();
+    setTimeout(function(){
+      if(simonState==='gameover')simonRevealExpected();
+    },200);
+    setTimeout(function(){
+      if(simonState==='gameover'){
+        simonStatusEl.textContent='Score: '+simonScore+' · Best: '+simonBest;
+        simonStatusEl.style.color='var(--muted)';
+      }
+    },1700);
+    return;
+  }
+  simonInputIndex++;
+  simonRenderProgress();
+  if(simonInputIndex>=simonSequence.length){
+    simonScore++;
+    const prevBest=simonBest;
+    let newBest=false;
+    if(simonScore>simonBest){
+      simonBest=simonScore;
+      try{localStorage.setItem('simon-best',String(simonBest));}catch(e){}
+      newBest=true;
+    }
+    if(newBest&&prevBest>0){
+      simonBoardEl.classList.add('celebrate');
+      setTimeout(function(){simonBoardEl.classList.remove('celebrate');},900);
+    }
+    if(simonSettings.roundMode==='10'&&simonScore>=simonRoundLimit){
+      simonState='complete';
+      simonPlaybackToken++;
+      simonUpdateUI();
+      simonStatusEl.textContent='Complete! '+simonScore+'/'+simonRoundLimit;
+      simonStatusEl.style.color='var(--ok)';
+      return;
+    }
+    simonState='pause';
+    simonUpdateUI();
+    const gen=simonPlaybackToken;
+    setTimeout(function(){
+      if(gen!==simonPlaybackToken)return;
+      if(simonState!=='pause')return;
+      simonSequence.push(simonRandom());
+      simonState='showing';
+      simonUpdateUI();
+      simonPlaySequence();
+    },500);
+  }
+}
+
+function simonCancelIfActive(){
+  if(simonState==='showing'||simonState==='pause'){
+    simonPlaybackToken++;
+    simonState='idle';
+    simonInputIndex=0;
+    simonUpdateUI();
+  }
+}
+
+function simonUpdateSettingsUI(){
+  const segs=simonSettingsMenu.querySelectorAll('.ms-seg');
+  segs.forEach(function(seg){
+    const setting=seg.dataset.setting;
+    seg.querySelectorAll('button').forEach(function(btn){
+      let active=false;
+      if(setting==='gridSize')active=Number(btn.dataset.val)===simonSettings.gridSize;
+      if(setting==='speed')active=btn.dataset.val===simonSettings.speed;
+      if(setting==='roundMode')active=btn.dataset.val===simonSettings.roundMode;
+      if(setting==='patterns')active=(btn.dataset.val==='1')===simonSettings.patterns;
+      btn.classList.toggle('active',active);
+    });
+  });
+}
+
+simonSettingsBtn.addEventListener('click',function(e){
+  e.stopPropagation();
+  const open=!simonSettingsMenu.hidden;
+  simonSettingsMenu.hidden=open;
+  simonSettingsBtn.setAttribute('aria-expanded',open?'false':'true');
+});
+
+simonSettingsMenu.addEventListener('click',function(e){
+  const btn=e.target.closest('button[data-val]');
+  if(!btn)return;
+  const seg=btn.closest('.ms-seg');
+  if(!seg)return;
+  const setting=seg.dataset.setting;
+  const val=btn.dataset.val;
+
+  if(setting==='gridSize'){
+    const newSize=Number(val);
+    if(newSize!==simonSettings.gridSize){
+      simonSettings.gridSize=newSize;
+      saveSimonSettings();
+      simonUpdateSettingsUI();
+      simonPlaybackToken++;
+      simonBuildBoard(newSize);
+      simonState='idle';
+      simonSequence=[];
+      simonInputIndex=0;
+      simonScore=0;
+      simonLastMissedIdx=-1;
+      simonBoardEl.classList.remove('celebrate');
+      simonUpdateUI();
+    }
+  }else if(setting==='speed'){
+    simonSettings.speed=val;
+    saveSimonSettings();
+    simonUpdateSettingsUI();
+    simonUpdateUI();
+  }else if(setting==='roundMode'){
+    simonSettings.roundMode=val;
+    saveSimonSettings();
+    simonUpdateSettingsUI();
+    if(val==='10'&&simonScore>=simonRoundLimit&&simonState!=='idle'&&simonState!=='complete'&&simonState!=='gameover'){
+      simonState='complete';
+      simonPlaybackToken++;
+      simonStatusEl.textContent='Complete! '+simonScore+'/'+simonRoundLimit;
+      simonStatusEl.style.color='var(--ok)';
+    }
+    simonUpdateUI();
+  }else if(setting==='patterns'){
+    simonSettings.patterns=(val==='1');
+    saveSimonSettings();
+    simonUpdateSettingsUI();
+    simonApplyPatterns();
+  }
+});
+
+document.addEventListener('click',function(e){
+  if(simonSettingsMenu&&!simonSettingsMenu.hidden&&!e.target.closest('.simon-settings-picker')){
+    simonSettingsMenu.hidden=true;
+    simonSettingsBtn.setAttribute('aria-expanded','false');
+  }
+});
+
+simonStartBtn.addEventListener('click',simonNewGame);
+simonSoundBtn.addEventListener('click',function(){
+  simonSound=!simonSound;
+  simonSoundBtn.textContent=simonSound?'🔊':'🔈';
+  try{localStorage.setItem('simon-sound',simonSound?'1':'0');}catch(e){}
+});
 
 /* ============ MODE SWITCH ============ */
 function setActiveTab(active){
-  [modeSudoku,modeWordSearch,modeMemory,modeMath].forEach(function(btn){
+  [modeSudoku,modeWordSearch,modeMemory,modeMath,modeSimon].forEach(function(btn){
     btn.classList.toggle('active',btn===active);
     btn.setAttribute('aria-selected',btn===active?'true':'false');
   });
@@ -2239,9 +2524,10 @@ function showSudoku(){
   wordSearchView.hidden=true;
   memoryView.hidden=true;
   mathView.hidden=true;
+  simonView.hidden=true;
   setActiveTab(modeSudoku);
-  wsStopTimer();memStopTimer();
-  mathStopTimer();mathPauseCountdown();
+  wsStopTimer();memStopTimer();mathStopTimer();mathPauseCountdown();
+  simonCancelIfActive();
   if(!solved)resumeTimer();else stopTimer();
 }
 function showWordSearch(){
@@ -2249,9 +2535,10 @@ function showWordSearch(){
   wordSearchView.hidden=false;
   memoryView.hidden=true;
   mathView.hidden=true;
+  simonView.hidden=true;
   setActiveTab(modeWordSearch);
-  stopTimer();memStopTimer();
-  mathStopTimer();mathPauseCountdown();
+  stopTimer();memStopTimer();mathStopTimer();mathPauseCountdown();
+  simonCancelIfActive();
   if(!wsGrid.length)wsNewGame();
   else if(!wsSolved)wsResumeTimer();
 }
@@ -2260,9 +2547,10 @@ function showMemory(){
   wordSearchView.hidden=true;
   memoryView.hidden=false;
   mathView.hidden=true;
+  simonView.hidden=true;
   setActiveTab(modeMemory);
-  stopTimer();wsStopTimer();
-  mathStopTimer();mathPauseCountdown();
+  stopTimer();wsStopTimer();mathStopTimer();mathPauseCountdown();
+  simonCancelIfActive();
   memEnsureHeight();
   if(memStarted&&!memSolved)memResumeTimer();
 }
@@ -2271,8 +2559,10 @@ function showMath(){
   wordSearchView.hidden=true;
   memoryView.hidden=true;
   mathView.hidden=false;
+  simonView.hidden=true;
   setActiveTab(modeMath);
   stopTimer();wsStopTimer();memStopTimer();
+  simonCancelIfActive();
   if(!mathCurrent)mathNewQuestion();
   if(!mathStarted)mathStartTimer();
   else mathResumeTimer();
@@ -2282,10 +2572,22 @@ function showMath(){
     mathClearCountdown();
   }
 }
+function showSimon(){
+  sudokuView.hidden=true;
+  wordSearchView.hidden=true;
+  memoryView.hidden=true;
+  mathView.hidden=true;
+  simonView.hidden=false;
+  setActiveTab(modeSimon);
+  stopTimer();wsStopTimer();memStopTimer();
+  mathStopTimer();mathPauseCountdown();
+  simonUpdateUI();
+}
 modeSudoku.addEventListener('click',showSudoku);
 modeWordSearch.addEventListener('click',showWordSearch);
 modeMemory.addEventListener('click',showMemory);
 modeMath.addEventListener('click',showMath);
+modeSimon.addEventListener('click',showSimon);
 
 /* ============ KEYBOARD ============ */
 document.addEventListener('keydown',function(e){
@@ -2296,23 +2598,19 @@ document.addEventListener('keydown',function(e){
     mathSettingsBtn.setAttribute('aria-expanded','false');
     return;
   }
+  if(!simonSettingsMenu.hidden&&e.key==='Escape'){
+    simonSettingsMenu.hidden=true;
+    simonSettingsBtn.setAttribute('aria-expanded','false');
+    return;
+  }
 
-  /* Sudoku */
   if(!sudokuView.hidden){
     const mod=e.ctrlKey||e.metaKey;
-    if(mod&&e.key.toLowerCase()==='z'){
-      e.preventDefault();
-      if(e.shiftKey)redo();else undo();
-      return;
-    }
-    if(mod&&e.key.toLowerCase()==='y'){
-      e.preventDefault();redo();return;
-    }
-    if(e.key>='1'&&e.key<='9'){
-      setValue(selected,Number(e.key));e.preventDefault();return;
-    }else if(e.key==='0'||e.key==='Backspace'||e.key==='Delete'){
-      setValue(selected,0);e.preventDefault();return;
-    }else if(e.key.indexOf('Arrow')===0){
+    if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)redo();else undo();return;}
+    if(mod&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return;}
+    if(e.key>='1'&&e.key<='9'){setValue(selected,Number(e.key));e.preventDefault();return;}
+    else if(e.key==='0'||e.key==='Backspace'||e.key==='Delete'){setValue(selected,0);e.preventDefault();return;}
+    else if(e.key.indexOf('Arrow')===0){
       if(solved)return;
       if(selected<0){selected=0;render();return;}
       let r=Math.floor(selected/9),c=selected%9;
@@ -2320,25 +2618,18 @@ document.addEventListener('keydown',function(e){
       if(e.key==='ArrowDown')r=(r+1)%9;
       if(e.key==='ArrowLeft')c=(c+8)%9;
       if(e.key==='ArrowRight')c=(c+1)%9;
-      selected=r*9+c;render();
-      e.preventDefault();return;
-    }else if(e.key.toLowerCase()==='n'){
-      toggleNotes();return;
-    }
+      selected=r*9+c;render();e.preventDefault();return;
+    }else if(e.key.toLowerCase()==='n'){toggleNotes();return;}
   }
 
-  /* Math */
   if(!mathView.hidden){
-    if(e.key.toLowerCase()==='n'){
-      mathNewGame();e.preventDefault();return;
-    }
+    if(e.key.toLowerCase()==='n'){mathNewGame();e.preventDefault();return;}
     if(mathSettings.answerMode==='type'){
       if(e.key>='0'&&e.key<='9'){
         if(!mathLocked&&mathCurrent&&!mathCurrent.answered){
           if(mathTypedValue.length<6){
             if(mathTypedValue==='0')mathTypedValue='';
-            mathTypedValue+=e.key;
-            mathUpdateTypedDisplay();
+            mathTypedValue+=e.key;mathUpdateTypedDisplay();
           }
           e.preventDefault();
         }
@@ -2346,25 +2637,18 @@ document.addEventListener('keydown',function(e){
       }
       if(e.key==='Backspace'||e.key==='Delete'){
         if(!mathLocked&&mathTypedValue.length){
-          mathTypedValue=mathTypedValue.slice(0,-1);
-          mathUpdateTypedDisplay();
-          e.preventDefault();
+          mathTypedValue=mathTypedValue.slice(0,-1);mathUpdateTypedDisplay();e.preventDefault();
         }
         return;
       }
       if(e.key==='Enter'){
         if(!mathLocked&&mathTypedValue.length&&mathCurrent&&!mathCurrent.answered){
-          mathSubmitAnswer(Number(mathTypedValue),null);
-          e.preventDefault();
+          mathSubmitAnswer(Number(mathTypedValue),null);e.preventDefault();
         }
         return;
       }
       if(e.key==='Escape'){
-        if(!mathLocked){
-          mathTypedValue='';
-          mathUpdateTypedDisplay();
-          e.preventDefault();
-        }
+        if(!mathLocked){mathTypedValue='';mathUpdateTypedDisplay();e.preventDefault();}
         return;
       }
     }else{
@@ -2373,6 +2657,21 @@ document.addEventListener('keydown',function(e){
         const btns=mathAnsEl.querySelectorAll('.math-opt');
         if(btns[idx]&&!btns[idx].disabled)btns[idx].click();
         e.preventDefault();return;
+      }
+    }
+  }
+
+  if(!simonView.hidden){
+    if(e.key>='1'&&e.key<='9'){
+      const idx=Number(e.key)-1;
+      if(idx<simonSettings.gridSize){
+        simonPress(idx);
+        e.preventDefault();return;
+      }
+    }
+    if(e.key==='Enter'||e.key===' '){
+      if(simonState==='idle'||simonState==='gameover'||simonState==='complete'){
+        simonNewGame();e.preventDefault();return;
       }
     }
   }
@@ -2401,6 +2700,10 @@ initPad();
 newGame();
 memNewGame();
 mathInit();
+simonBuildBoard(simonSettings.gridSize);
+simonUpdateSettingsUI();
+simonSoundBtn.textContent=simonSound?'🔊':'🔈';
+simonUpdateUI();
 </script>
 
 <script>
