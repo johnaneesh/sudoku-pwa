@@ -281,7 +281,7 @@
   .mode-switch{
     flex:1 1 0;
     display:grid;
-    grid-template-columns:repeat(5,1fr);
+    grid-template-columns:repeat(6,1fr);
     gap:3px;
     background:var(--surface-2);
     padding:3px; border-radius:14px;
@@ -290,7 +290,7 @@
   }
   .mode-switch button{
     border:none; border-radius:10px; padding:8px 1px;
-    font-weight:800; font-size:clamp(8px,2vw,12px);
+    font-weight:800; font-size:clamp(7px,1.9vw,12px);
     background:transparent; color:var(--muted);
     min-height:40px; cursor:pointer; min-width:0;
     box-shadow:none;
@@ -351,7 +351,7 @@
 
   .bar{display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:26px;}
   .math-timers{display:flex; gap:6px; align-items:center;}
-  #timer,#wsTimer,#memTimer,#mathTimer{
+  #timer,#wsTimer,#memTimer,#mathTimer,#bubbleTimer{
     font-variant-numeric:tabular-nums;
     background:var(--btn-bg); border:1px solid var(--btn-border);
     padding:4px 11px; border-radius:999px;
@@ -366,7 +366,7 @@
   #mathCountdown.low{
     background:rgba(239,68,68,.16); border-color:rgba(239,68,68,.5); color:var(--bad);
   }
-  #status,#wsStatus,#memStatus,#mathStatus{color:var(--ok); font-weight:800; font-size:14px;}
+  #status,#wsStatus,#memStatus,#mathStatus,#bubbleStatus{color:var(--ok); font-weight:800; font-size:14px;}
   #memStats,#mathStats{font-weight:700; color:var(--muted); font-size:13px;}
 
   /* ============ SUDOKU ============ */
@@ -788,12 +788,91 @@
   .icon-btn:active{transform:translateY(1px);}
   .icon-btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px;}
 
+  /* ============ BUBBLES ============ */
+  .bubble-board{
+    position:relative;
+    width:min(100%,62vh);
+    aspect-ratio:1/1;
+    margin:0 auto;
+    border-radius:50%;
+    border:3px solid var(--thick);
+    background:radial-gradient(circle at 50% 42%, var(--board-bg), var(--board-alt) 70%, var(--surface-2));
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    user-select:none;
+    -webkit-user-select:none;
+    touch-action:manipulation;
+    --bub:9%;
+    --bub-font:12px;
+  }
+  .bubble{
+    position:absolute;
+    width:var(--bub);
+    height:var(--bub);
+    margin-left:calc(var(--bub) / -2);
+    margin-top:calc(var(--bub) / -2);
+    padding:0;
+    min-width:0;
+    min-height:0;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.38);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:var(--bub-font);
+    font-weight:800;
+    line-height:1;
+    letter-spacing:-.3px;
+    color:#fff;
+    text-shadow:0 1px 2px rgba(0,0,0,.5);
+    background:radial-gradient(circle at 34% 28%, rgba(255,255,255,.7), var(--bub-color) 55%, var(--bub-color));
+    box-shadow:0 2px 5px rgba(0,0,0,.22), inset 0 -2px 4px rgba(0,0,0,.18);
+    cursor:pointer;
+    -webkit-appearance:none;
+    appearance:none;
+    transition:filter .12s ease;
+    will-change:transform,opacity;
+  }
+  .bubble:hover:not(:disabled){
+    background:radial-gradient(circle at 34% 28%, rgba(255,255,255,.7), var(--bub-color) 55%, var(--bub-color));
+    border-color:rgba(255,255,255,.55);
+    filter:brightness(1.15);
+  }
+  .bubble:active:not(:disabled){transform:scale(.92);}
+  .bubble:focus-visible{outline:3px solid var(--focus); outline-offset:2px; z-index:3;}
+  .bubble.popped{
+    animation:bubblePop .30s cubic-bezier(.3,.9,.4,1) forwards;
+    pointer-events:none;
+  }
+  .bubble.wrong{animation:bubbleShake .32s ease;}
+  @keyframes bubblePop{
+    0%{transform:scale(1);opacity:1;}
+    45%{transform:scale(1.32);opacity:.85;}
+    100%{transform:scale(0);opacity:0;}
+  }
+  @keyframes bubbleShake{
+    0%,100%{transform:translateX(0) scale(1);}
+    20%{transform:translateX(-3px) scale(1.07);}
+    50%{transform:translateX(3px) scale(1.07);}
+    80%{transform:translateX(-2px) scale(1);}
+  }
+  @keyframes bubbleBounce{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.03);}
+  }
+  #bubbleBoard.celebrate{animation:bubbleBounce .7s ease;}
+  .bubble-stats{
+    display:flex; justify-content:center;
+    font-weight:700; color:var(--muted); font-size:13px;
+    text-align:center;
+  }
+
   @media (orientation:landscape) and (max-height:500px){
-    #board,#wsBoard,#memBoard,#simonBoard{width:min(100%,88vh);}
+    #board,#wsBoard,#memBoard,#simonBoard,#bubbleBoard{width:min(100%,88vh);}
     .math-question,.math-answers,.math-typed{width:min(100%,88vh);}
   }
   @media (max-width:380px){
-    .mode-switch button{font-size:8px; padding:8px 1px;}
+    .mode-switch button{font-size:7px; padding:8px 1px;}
     #themeBtn{padding:8px 6px; font-size:10px;}
     .theme-swatch{width:36px; height:36px; min-width:36px; min-height:36px;}
     #mathSettingsBtn,#simonSettingsBtn{width:38px; height:38px; min-width:38px; min-height:38px; font-size:16px;}
@@ -810,6 +889,7 @@
       <button id="modeMemory" role="tab" aria-selected="false">Memory</button>
       <button id="modeMath" role="tab" aria-selected="false">Math</button>
       <button id="modeSimon" role="tab" aria-selected="false">Simon</button>
+      <button id="modeBubble" role="tab" aria-selected="false">Bubbles</button>
     </div>
 
     <div class="theme-picker" id="themePicker">
@@ -1037,6 +1117,28 @@
     <div id="simonBoard" role="grid" aria-label="Simon game board"></div>
   </div>
 
+  <div id="bubbleView" hidden>
+    <header>
+      <h1>Bubbles</h1>
+      <div class="controls">
+        <select id="bubbleCount" aria-label="Number range">
+          <option value="25">1–25</option>
+          <option value="50">1–50</option>
+          <option value="100" selected>1–100</option>
+        </select>
+        <button id="bubbleNewBtn" class="primary-btn">New</button>
+      </div>
+    </header>
+    <div class="bar">
+      <span id="bubbleTimer">00:00</span>
+      <span id="bubbleStatus" aria-live="polite"></span>
+    </div>
+    <div id="bubbleBoard" class="bubble-board" role="group" aria-label="Number bubbles"></div>
+    <div class="bar bubble-stats">
+      <span id="bubbleStats">Next: 1 · Left: 100 · Mistakes: 0 · Best: —</span>
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -1124,11 +1226,13 @@ const wordSearchView=document.getElementById('wordSearchView');
 const memoryView=document.getElementById('memoryView');
 const mathView=document.getElementById('mathView');
 const simonView=document.getElementById('simonView');
+const bubbleView=document.getElementById('bubbleView');
 const modeSudoku=document.getElementById('modeSudoku');
 const modeWordSearch=document.getElementById('modeWordSearch');
 const modeMemory=document.getElementById('modeMemory');
 const modeMath=document.getElementById('modeMath');
 const modeSimon=document.getElementById('modeSimon');
+const modeBubble=document.getElementById('modeBubble');
 
 /* ============ SUDOKU ============ */
 let puzzle=[],solution=[],values=[],notes=[],given=[];
@@ -2512,9 +2616,197 @@ simonSoundBtn.addEventListener('click',function(){
   try{localStorage.setItem('simon-sound',simonSound?'1':'0');}catch(e){}
 });
 
+/* ============ BUBBLES (1–100) ============ */
+const bubbleBoardEl=document.getElementById('bubbleBoard');
+const bubbleStatsEl=document.getElementById('bubbleStats');
+const bubbleStatusEl=document.getElementById('bubbleStatus');
+const bubbleTimerEl=document.getElementById('bubbleTimer');
+const bubbleCountEl=document.getElementById('bubbleCount');
+
+const BUBBLE_COLORS=['#4f46e5','#0284c7','#059669','#d97706','#db2777','#7c3aed'];
+const BUBBLE_MAX_R=0.45;
+const BUBBLE_GOLDEN=2.399963229728653;
+
+let bubbleNums=[];
+let bubbleEls=[];
+let bubbleNext=1;
+let bubbleTotal=100;
+let bubbleSolved=false;
+let bubbleMistakes=0;
+let bubbleFrac=0.082;
+let bubbleTimerStart=0,bubbleElapsed=0,bubbleTimerId=null;
+let bubbleBest={};
+
+(function bubbleLoadBest(){
+  try{
+    const raw=localStorage.getItem('bubble-best');
+    if(raw){
+      const o=JSON.parse(raw);
+      if(o&&typeof o==='object')bubbleBest=o;
+    }
+  }catch(e){bubbleBest={};}
+})();
+function bubbleSaveBest(){
+  try{localStorage.setItem('bubble-best',JSON.stringify(bubbleBest));}catch(e){}
+}
+function bubbleBestFor(n){
+  const v=bubbleBest[String(n)];
+  return (typeof v==='number'&&v>0)?v:null;
+}
+
+function bubbleStartTimer(){
+  bubbleStopTimer();bubbleElapsed=0;bubbleTimerStart=Date.now();
+  bubbleTimerEl.textContent='00:00';
+  bubbleTimerId=setInterval(function(){
+    bubbleElapsed=Date.now()-bubbleTimerStart;
+    bubbleTimerEl.textContent=fmtTime(bubbleElapsed);
+  },250);
+}
+function bubbleResumeTimer(){
+  bubbleStopTimer();bubbleTimerStart=Date.now()-bubbleElapsed;
+  bubbleTimerEl.textContent=fmtTime(bubbleElapsed);
+  bubbleTimerId=setInterval(function(){
+    bubbleElapsed=Date.now()-bubbleTimerStart;
+    bubbleTimerEl.textContent=fmtTime(bubbleElapsed);
+  },250);
+}
+function bubbleStopTimer(){if(bubbleTimerId)clearInterval(bubbleTimerId);bubbleTimerId=null;}
+
+function bubbleLayout(){
+  const w=bubbleBoardEl.clientWidth;
+  if(!w)return;
+  bubbleBoardEl.style.setProperty('--bub-font',Math.max(7,Math.round(w*bubbleFrac*0.38))+'px');
+}
+
+function bubbleBuild(){
+  const N=bubbleTotal;
+  bubbleFrac=0.82/Math.sqrt(N);
+  bubbleBoardEl.style.setProperty('--bub',(bubbleFrac*100).toFixed(3)+'%');
+  bubbleBoardEl.innerHTML='';
+  bubbleEls=[];
+  for(let i=0;i<N;i++){
+    const num=bubbleNums[i];
+    const el=document.createElement('button');
+    el.type='button';
+    el.className='bubble';
+    el.textContent=String(num);
+    el.dataset.num=String(num);
+    el.setAttribute('aria-label','Bubble '+num);
+    const rad=BUBBLE_MAX_R*Math.sqrt((i+0.5)/N);
+    const ang=i*BUBBLE_GOLDEN;
+    el.style.left=(50+rad*100*Math.cos(ang)).toFixed(3)+'%';
+    el.style.top=(50+rad*100*Math.sin(ang)).toFixed(3)+'%';
+    el.style.setProperty('--bub-color',BUBBLE_COLORS[i%BUBBLE_COLORS.length]);
+    (function(node,n){
+      node.addEventListener('click',function(){bubblePoke(node,n);});
+    })(el,num);
+    bubbleEls.push(el);
+    bubbleBoardEl.appendChild(el);
+  }
+  bubbleLayout();
+  bubbleUpdateStats();
+}
+
+function bubblePoke(el,num){
+  if(bubbleSolved)return;
+  if(!el||el.classList.contains('popped'))return;
+  if(num!==bubbleNext){
+    bubbleMistakes++;
+    el.classList.remove('wrong');
+    void el.offsetWidth;
+    el.classList.add('wrong');
+    setTimeout(function(){el.classList.remove('wrong');},340);
+    bubbleUpdateStats();
+    return;
+  }
+  el.classList.add('popped');
+  bubbleNext++;
+  if(bubbleNext>bubbleTotal)bubbleWin();
+  bubbleUpdateStats();
+}
+
+function bubbleWin(){
+  bubbleSolved=true;
+  bubbleStopTimer();
+  const prev=bubbleBestFor(bubbleTotal);
+  let isBest=false;
+  if(prev===null){
+    bubbleBest[String(bubbleTotal)]=bubbleElapsed;
+    bubbleSaveBest();
+  }else if(bubbleElapsed<prev){
+    bubbleBest[String(bubbleTotal)]=bubbleElapsed;
+    bubbleSaveBest();
+    isBest=true;
+  }
+  bubbleStatusEl.textContent='Cleared in '+fmtTime(bubbleElapsed)+'!'+(isBest?' New best!':'');
+  bubbleStatusEl.style.color='var(--ok)';
+  bubbleBoardEl.classList.add('celebrate');
+  setTimeout(function(){bubbleBoardEl.classList.remove('celebrate');},800);
+  bubbleUpdateStats();
+}
+
+function bubbleUpdateStats(){
+  const best=bubbleBestFor(bubbleTotal);
+  const bestTxt=best?fmtTime(best):'—';
+  if(bubbleSolved){
+    bubbleStatsEl.textContent='Cleared '+bubbleTotal+' bubbles · Mistakes: '+bubbleMistakes+' · Best: '+bestTxt;
+    return;
+  }
+  const left=Math.max(0,bubbleTotal-bubbleNext+1);
+  bubbleStatsEl.textContent='Next: '+bubbleNext+' · Left: '+left+' · Mistakes: '+bubbleMistakes+' · Best: '+bestTxt;
+}
+
+function bubbleNewGame(){
+  bubbleStopTimer();
+  bubbleTotal=Number(bubbleCountEl.value)||100;
+  bubbleNext=1;
+  bubbleSolved=false;
+  bubbleMistakes=0;
+  bubbleElapsed=0;
+  bubbleTimerEl.textContent='00:00';
+  bubbleStatusEl.textContent='';
+  bubbleStatusEl.style.color='';
+  bubbleBoardEl.classList.remove('celebrate');
+  const nums=[];
+  for(let i=1;i<=bubbleTotal;i++)nums.push(i);
+  shuffle(nums);
+  bubbleNums=nums;
+  bubbleBuild();
+  bubbleStartTimer();
+}
+
+function showBubble(){
+  sudokuView.hidden=true;
+  wordSearchView.hidden=true;
+  memoryView.hidden=true;
+  mathView.hidden=true;
+  simonView.hidden=true;
+  bubbleView.hidden=false;
+  setActiveTab(modeBubble);
+  stopTimer();wsStopTimer();memStopTimer();
+  mathStopTimer();mathPauseCountdown();
+  simonCancelIfActive();
+  if(!bubbleNums.length){
+    bubbleNewGame();
+  }else{
+    if(!bubbleSolved)bubbleResumeTimer();
+    requestAnimationFrame(bubbleLayout);
+  }
+}
+
+document.getElementById('bubbleNewBtn').addEventListener('click',bubbleNewGame);
+bubbleCountEl.addEventListener('change',bubbleNewGame);
+modeBubble.addEventListener('click',showBubble);
+
+if(window.ResizeObserver){
+  try{new ResizeObserver(function(){bubbleLayout();}).observe(bubbleBoardEl);}catch(e){}
+}
+window.addEventListener('resize',function(){bubbleLayout();});
+window.addEventListener('orientationchange',function(){setTimeout(bubbleLayout,200);});
+
 /* ============ MODE SWITCH ============ */
 function setActiveTab(active){
-  [modeSudoku,modeWordSearch,modeMemory,modeMath,modeSimon].forEach(function(btn){
+  [modeSudoku,modeWordSearch,modeMemory,modeMath,modeSimon,modeBubble].forEach(function(btn){
     btn.classList.toggle('active',btn===active);
     btn.setAttribute('aria-selected',btn===active?'true':'false');
   });
@@ -2525,9 +2817,11 @@ function showSudoku(){
   memoryView.hidden=true;
   mathView.hidden=true;
   simonView.hidden=true;
+  bubbleView.hidden=true;
   setActiveTab(modeSudoku);
   wsStopTimer();memStopTimer();mathStopTimer();mathPauseCountdown();
   simonCancelIfActive();
+  bubbleStopTimer();
   if(!solved)resumeTimer();else stopTimer();
 }
 function showWordSearch(){
@@ -2536,9 +2830,11 @@ function showWordSearch(){
   memoryView.hidden=true;
   mathView.hidden=true;
   simonView.hidden=true;
+  bubbleView.hidden=true;
   setActiveTab(modeWordSearch);
   stopTimer();memStopTimer();mathStopTimer();mathPauseCountdown();
   simonCancelIfActive();
+  bubbleStopTimer();
   if(!wsGrid.length)wsNewGame();
   else if(!wsSolved)wsResumeTimer();
 }
@@ -2548,9 +2844,11 @@ function showMemory(){
   memoryView.hidden=false;
   mathView.hidden=true;
   simonView.hidden=true;
+  bubbleView.hidden=true;
   setActiveTab(modeMemory);
   stopTimer();wsStopTimer();mathStopTimer();mathPauseCountdown();
   simonCancelIfActive();
+  bubbleStopTimer();
   memEnsureHeight();
   if(memStarted&&!memSolved)memResumeTimer();
 }
@@ -2560,9 +2858,11 @@ function showMath(){
   memoryView.hidden=true;
   mathView.hidden=false;
   simonView.hidden=true;
+  bubbleView.hidden=true;
   setActiveTab(modeMath);
   stopTimer();wsStopTimer();memStopTimer();
   simonCancelIfActive();
+  bubbleStopTimer();
   if(!mathCurrent)mathNewQuestion();
   if(!mathStarted)mathStartTimer();
   else mathResumeTimer();
@@ -2578,9 +2878,11 @@ function showSimon(){
   memoryView.hidden=true;
   mathView.hidden=true;
   simonView.hidden=false;
+  bubbleView.hidden=true;
   setActiveTab(modeSimon);
   stopTimer();wsStopTimer();memStopTimer();
   mathStopTimer();mathPauseCountdown();
+  bubbleStopTimer();
   simonUpdateUI();
 }
 modeSudoku.addEventListener('click',showSudoku);
@@ -2689,31 +2991,20 @@ wsCatEl.addEventListener('change',wsNewGame);
 
 document.getElementById('memNewBtn').addEventListener('click',memNewGame);
 document.getElementById('memPeekBtn').addEventListener('click',memPeek);
-memDiffEl.addEventListener('change',memNewGame);
 
 document.getElementById('mathNewBtn').addEventListener('click',mathNewGame);
 mathDiffEl.addEventListener('change',mathNewGame);
 
-/* INIT */
+/* ============ INIT ============ */
 buildBoard();
 initPad();
 newGame();
-memNewGame();
 mathInit();
+memNewGame();
 simonBuildBoard(simonSettings.gridSize);
 simonUpdateSettingsUI();
-simonSoundBtn.textContent=simonSound?'🔊':'🔈';
 simonUpdateUI();
-</script>
-
-<script>
-if('serviceWorker' in navigator){
-  window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js').catch(function(err){
-      console.warn('SW failed:',err);
-    });
-  });
-}
+bubbleLoadBestFallback();
 </script>
 </body>
 </html>
